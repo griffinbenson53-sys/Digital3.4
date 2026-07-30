@@ -1,0 +1,359 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gray-50: #f9f9f9;
+  --gray-100: #f0f0f0;
+  --gray-200: #e0e0e0;
+  --gray-300: #c0c0c0;
+  --gray-400: #a0a0a0;
+  --gray-500: #808080;
+  --gray-600: #606060;
+  --gray-700: #404040;
+  --gray-800: #202020;
+  --gray-900: #111111;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  padding: 14px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--black);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--black);
+  padding: 14px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--black);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-white {
+  display: inline-block;
+  background: var(--white);
+  color: var(--black);
+  padding: 14px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--white);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+
+.btn-white:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 0;
+  }
+}
+
+/* Hero animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.15); }
+}
+
+.hero-eyebrow {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.hero-headline {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.hero-sub {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+.hero-actions {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+.hero-scroll {
+  animation: fadeIn 1s ease 1.2s both;
+}
+.hero-scroll-line {
+  animation: scrollPulse 2s ease-in-out 1.8s infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Mobile Responsiveness ─────────────────────────────────── */
+
+/* Buttons — scale down on mobile */
+@media (max-width: 768px) {
+  .btn-primary,
+  .btn-outline,
+  .btn-white {
+    padding: 11px 22px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Container — tighter padding on small screens */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+/* Typography — fluid scaling */
+@media (max-width: 768px) {
+  h1 { font-size: clamp(28px, 8vw, 48px) !important; }
+  h2 { font-size: clamp(22px, 6vw, 36px) !important; }
+  h3 { font-size: clamp(16px, 4vw, 22px) !important; }
+
+  p  { font-size: 14px !important; }
+}
+
+/* Hero buttons — stack vertically on mobile */
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero-actions button,
+  .hero-actions a {
+    width: 100%;
+    text-align: center;
+  }
+  .hero-explore {
+    width: auto !important;
+    display: inline-block !important;
+  }
+  /* Hide scroll indicator on small screens where content fills viewport */
+  .hero-scroll {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hero-scroll-wrap { display: none !important; }
+  .hero-scroll-abs { display: flex !important; }
+}
+
+/* Navbar — hide desktop nav on mobile (handled in Navbar.jsx),
+   but ensure the container doesn't overflow */
+@media (max-width: 900px) {
+  nav .container {
+    padding: 0 16px;
+  }
+}
+
+/* About two-col grid */
+@media (max-width: 768px) {
+  #about .container > div {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
+
+/* Packages grid */
+@media (max-width: 768px) {
+  #packages .container > div[style] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Contact form — stack row fields */
+@media (max-width: 600px) {
+  #contact form div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* CTA banner — stack on mobile */
+@media (max-width: 640px) {
+  /* targets the flex row in CTA.jsx and footer CTA */
+  [style*="justifyContent: space-between"][style*="flexWrap: wrap"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Dashboard sidebar — collapse on mobile */
+@media (max-width: 768px) {
+  /* Sidebar becomes a top bar */
+  aside[style*="width: 240px"] {
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    padding: 12px 16px !important;
+    position: relative !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  aside[style*="width: 240px"] nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    padding: 0 !important;
+    gap: 4px !important;
+  }
+  /* Dashboard main area */
+  main[style*="padding: 48px"] {
+    padding: 24px 16px !important;
+  }
+}
+
+/* Onboarding modal */
+@media (max-width: 600px) {
+  /* Modal padding reduction */
+  div[style*="maxWidth: 600px"] {
+    max-width: 100% !important;
+  }
+}
+
+/* Footer grid */
+@media (max-width: 640px) {
+  footer .container > div:first-child {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  footer .container > div:last-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+}
+
+/* Services / Products card grid */
+@media (max-width: 640px) {
+  div[style*="minmax(300px"] ,
+  div[style*="minmax(320px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Login card */
+@media (max-width: 480px) {
+  div[style*="maxWidth: 460px"],
+  div[style*="maxWidth: 440px"] {
+    padding: 32px 20px !important;
+  }
+}
+
+/* Section padding reduction on mobile */
+@media (max-width: 768px) {
+  section,
+  div[style*="padding: '80px 0'"],
+  div[style*='padding: "80px 0"'] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+}
+
+/* Contact form two-col row */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Scroll Reveal Flip Animation ──────────────────────────── */
+
+.sr-card {
+  opacity: 0;
+  transform: perspective(600px) rotateX(18deg) translateY(32px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.sr-card.sr-visible {
+  opacity: 1;
+  transform: perspective(600px) rotateX(0deg) translateY(0);
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
