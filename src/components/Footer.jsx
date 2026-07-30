@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
-import { Facebook, Twitter, Linkedin, Instagram, Youtube } from 'lucide-react'
+import { Facebook, Linkedin, Instagram, Youtube } from 'lucide-react'
 
 const navLinks = [
   { label: 'Services', href: '#services' },
@@ -30,7 +30,6 @@ export default function Footer() {
 
   const socialLinks = [
     { icon: Facebook, url: siteSettings?.facebook_url, label: 'Facebook' },
-    { icon: Twitter, url: siteSettings?.twitter_url, label: 'Twitter' },
     { icon: Linkedin, url: siteSettings?.linkedin_url, label: 'LinkedIn' },
     { icon: Instagram, url: siteSettings?.instagram_url, label: 'Instagram' },
     { icon: Youtube, url: siteSettings?.youtube_url, label: 'YouTube' },
