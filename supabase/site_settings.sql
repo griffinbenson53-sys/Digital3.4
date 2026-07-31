@@ -6,9 +6,8 @@ CREATE TABLE IF NOT EXISTS site_settings (
   contact_address TEXT,
   facebook_url TEXT,
   twitter_url TEXT,
-  linkedin_url TEXT,
   instagram_url TEXT,
-  youtube_url TEXT,
+  whatsapp_url TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -28,11 +27,10 @@ WHERE NOT EXISTS (SELECT 1 FROM site_settings);
 -- Enable RLS
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 
--- Policy: Anyone can read site settings (public information)
+-- Policy: Anyone can read site settings (public information) - no auth required
 CREATE POLICY "Anyone can read site settings"
   ON site_settings
   FOR SELECT
-  TO authenticated
   USING (true);
 
 -- Policy: Only admins can update site settings

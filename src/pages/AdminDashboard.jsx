@@ -617,23 +617,13 @@ export default function AdminDashboard() {
                         />
                       </div>
                       <div style={styles.inputGroup}>
-                        <label style={styles.label}>Twitter</label>
+                        <label style={styles.label}>X (Twitter)</label>
                         <input
                           type="url"
                           value={settingsForm.twitter_url || ''}
                           onChange={e => setSettingsForm({ ...settingsForm, twitter_url: e.target.value })}
                           style={styles.input}
-                          placeholder="https://twitter.com/..."
-                        />
-                      </div>
-                      <div style={styles.inputGroup}>
-                        <label style={styles.label}>LinkedIn</label>
-                        <input
-                          type="url"
-                          value={settingsForm.linkedin_url || ''}
-                          onChange={e => setSettingsForm({ ...settingsForm, linkedin_url: e.target.value })}
-                          style={styles.input}
-                          placeholder="https://linkedin.com/..."
+                          placeholder="https://x.com/..."
                         />
                       </div>
                       <div style={styles.inputGroup}>
@@ -647,13 +637,13 @@ export default function AdminDashboard() {
                         />
                       </div>
                       <div style={styles.inputGroup}>
-                        <label style={styles.label}>YouTube</label>
+                        <label style={styles.label}>WhatsApp</label>
                         <input
                           type="url"
-                          value={settingsForm.youtube_url || ''}
-                          onChange={e => setSettingsForm({ ...settingsForm, youtube_url: e.target.value })}
+                          value={settingsForm.whatsapp_url || ''}
+                          onChange={e => setSettingsForm({ ...settingsForm, whatsapp_url: e.target.value })}
                           style={styles.input}
-                          placeholder="https://youtube.com/..."
+                          placeholder="https://wa.me/..."
                         />
                       </div>
                     </div>
@@ -689,10 +679,9 @@ export default function AdminDashboard() {
                     <h3 style={styles.settingsGroupTitle}>Social Media</h3>
                     <div style={styles.settingsDisplay}>
                       {siteSettings.facebook_url && <p><strong>Facebook:</strong> {siteSettings.facebook_url}</p>}
-                      {siteSettings.twitter_url && <p><strong>Twitter:</strong> {siteSettings.twitter_url}</p>}
-                      {siteSettings.linkedin_url && <p><strong>LinkedIn:</strong> {siteSettings.linkedin_url}</p>}
+                      {siteSettings.twitter_url && <p><strong>X (Twitter):</strong> {siteSettings.twitter_url}</p>}
                       {siteSettings.instagram_url && <p><strong>Instagram:</strong> {siteSettings.instagram_url}</p>}
-                      {siteSettings.youtube_url && <p><strong>YouTube:</strong> {siteSettings.youtube_url}</p>}
+                      {siteSettings.whatsapp_url && <p><strong>WhatsApp:</strong> {siteSettings.whatsapp_url}</p>}
                     </div>
                   </div>
 
