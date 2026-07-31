@@ -375,6 +375,12 @@ section {
     max-width: 100%;
   }
   
+  /* Show quicklinks on mobile */
+  .hero-quicklinks,
+  div[style*="quickLinks"] {
+    display: flex !important;
+  }
+  
   .hero-headline {
     font-size: clamp(28px, 10vw, 48px) !important;
     line-height: 1.2 !important;
@@ -453,11 +459,12 @@ section {
 @media (max-width: 768px) {
   footer div[style*="bottom"] {
     flex-direction: column !important;
-    text-align: center !important;
+    text-align: left !important;
+    align-items: flex-start !important;
   }
   
   footer div[style*="bottom"] > * {
     width: 100% !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
   }
 }
