@@ -87,11 +87,14 @@ export default function Hero() {
 
       <div className="container" style={styles.content}>
         {/* Mobile Quick Links */}
-        <div style={styles.quickLinks}>
-          <a href="#services" style={styles.quickLink}>Services</a>
-          <a href="#packages" style={styles.quickLink}>Packages</a>
-          <a href="/products" style={styles.quickLink}>Products</a>
-          <a href="#contact" style={styles.quickLink}>Contact</a>
+        <div className="hero-quicklinks" style={styles.quickLinks}>
+          <a href="#services" style={styles.quickLink}>SERVICES ▼</a>
+          <span style={styles.separator}>|</span>
+          <a href="#packages" style={styles.quickLink}>PACKAGES ▼</a>
+          <span style={styles.separator}>|</span>
+          <a href="/products" style={styles.quickLink}>PRODUCTS ▼</a>
+          <span style={styles.separator}>|</span>
+          <a href="#about" style={styles.quickLink}>ABOUT</a>
         </div>
 
         <p className="hero-eyebrow" style={styles.eyebrow}>
@@ -205,23 +208,23 @@ const styles = {
   quickLinks: {
     display: 'none',
     gap: '8px',
-    marginBottom: '24px',
-    flexWrap: 'wrap',
+    marginBottom: '48px',
+    alignItems: 'center',
   },
   quickLink: {
-    padding: '8px 16px',
-    fontSize: '11px',
+    fontSize: '9px',
     fontWeight: '600',
-    letterSpacing: '0.08em',
+    letterSpacing: '0.12em',
     textTransform: 'uppercase',
-    color: '#fff',
-    border: '1px solid rgba(255, 255, 255, 0.2)',
-    background: 'rgba(255, 255, 255, 0.05)',
-    backdropFilter: 'blur(10px)',
-    transition: 'all 0.2s',
+    color: '#808080',
+    transition: 'color 0.2s',
     cursor: 'pointer',
     textDecoration: 'none',
-    display: 'inline-block',
+  },
+  separator: {
+    fontSize: '9px',
+    color: '#404040',
+    userSelect: 'none',
   },
   eyebrow: {
     fontSize: 'clamp(10px, 2.5vw, 12px)',
