@@ -375,12 +375,6 @@ section {
     max-width: 100%;
   }
   
-  /* Show quicklinks on mobile */
-  .hero-quicklinks,
-  div[style*="quickLinks"] {
-    display: flex !important;
-  }
-  
   .hero-headline {
     font-size: clamp(28px, 10vw, 48px) !important;
     line-height: 1.2 !important;

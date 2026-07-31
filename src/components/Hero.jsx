@@ -86,17 +86,6 @@ export default function Hero() {
       }} />
 
       <div className="container" style={styles.content}>
-        {/* Mobile Quick Links */}
-        <div className="hero-quicklinks" style={styles.quickLinks}>
-          <a href="#services" style={styles.quickLink}>SERVICES ▼</a>
-          <span style={styles.separator}>|</span>
-          <a href="#packages" style={styles.quickLink}>PACKAGES ▼</a>
-          <span style={styles.separator}>|</span>
-          <a href="/products" style={styles.quickLink}>PRODUCTS ▼</a>
-          <span style={styles.separator}>|</span>
-          <a href="#about" style={styles.quickLink}>ABOUT</a>
-        </div>
-
         <p className="hero-eyebrow" style={styles.eyebrow}>
           Business Systems &amp; Automation Agency
         </p>
@@ -204,27 +193,6 @@ const styles = {
     zIndex: 1,
     maxWidth: '760px',
     width: '100%',
-  },
-  quickLinks: {
-    display: 'none',
-    gap: '8px',
-    marginBottom: '48px',
-    alignItems: 'center',
-  },
-  quickLink: {
-    fontSize: '9px',
-    fontWeight: '600',
-    letterSpacing: '0.12em',
-    textTransform: 'uppercase',
-    color: '#808080',
-    transition: 'color 0.2s',
-    cursor: 'pointer',
-    textDecoration: 'none',
-  },
-  separator: {
-    fontSize: '9px',
-    color: '#404040',
-    userSelect: 'none',
   },
   eyebrow: {
     fontSize: 'clamp(10px, 2.5vw, 12px)',
