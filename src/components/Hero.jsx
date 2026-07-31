@@ -167,8 +167,10 @@ const styles = {
     overflow: 'hidden',
     paddingTop: '72px',
     paddingBottom: '100px',
-    paddingLeft: '20px',
-    paddingRight: '20px',
+    paddingLeft: 'clamp(16px, 5vw, 20px)',
+    paddingRight: 'clamp(16px, 5vw, 20px)',
+    width: '100%',
+    maxWidth: '100vw',
   },
   bg: {
     position: 'absolute',
