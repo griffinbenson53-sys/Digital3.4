@@ -270,6 +270,7 @@ const styles = {
     marginTop: 'clamp(28px, 6vw, 48px)',
     display: 'flex',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 'clamp(12px, 3vw, 24px)',
     flexWrap: 'wrap',
   },
@@ -278,11 +279,13 @@ const styles = {
     height: '1px',
     background: '#333',
     flexShrink: 0,
+    display: 'none',
   },
   socialLinks: {
     display: 'flex',
     gap: 'clamp(10px, 2.5vw, 16px)',
     alignItems: 'center',
+    justifyContent: 'center',
     flexWrap: 'wrap',
   },
   socialIcon: {
