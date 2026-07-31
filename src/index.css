@@ -447,3 +447,17 @@ section {
     min-height: 16px !important;
   }
 }
+
+
+/* Social Media Icons Centering */
+@media (max-width: 768px) {
+  footer div[style*="bottom"] {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  
+  footer div[style*="bottom"] > * {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}

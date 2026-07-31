@@ -266,6 +266,8 @@ const styles = {
     display: 'flex',
     gap: '16px',
     alignItems: 'center',
+    justifyContent: 'center',
+    order: 1,
   },
   socialIcon: {
     display: 'flex',
