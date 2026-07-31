@@ -390,15 +390,17 @@ section {
     display: none !important;
   }
   
-  /* Improve social media icon visibility on mobile */
-  a[style*="socialIcon"] svg,
+  /* Keep social icons small on mobile */
   a[href*="facebook"] svg,
   a[href*="twitter"] svg,
+  a[href*="x.com"] svg,
   a[href*="instagram"] svg,
   a[href*="whatsapp"] svg,
   a[href*="wa.me"] svg {
-    width: 24px !important;
-    height: 24px !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
   }
 }
 
@@ -412,13 +414,16 @@ section {
     padding-bottom: 60px !important;
   }
   
-  /* Make social icons even more visible on small mobile */
+  /* Slightly smaller on very small screens */
   a[href*="facebook"] svg,
   a[href*="twitter"] svg,
+  a[href*="x.com"] svg,
   a[href*="instagram"] svg,
   a[href*="whatsapp"] svg,
   a[href*="wa.me"] svg {
-    width: 28px !important;
-    height: 28px !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
   }
 }
