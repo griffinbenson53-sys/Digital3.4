@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { Globe, Mail, Bot, Users, BookOpen, FolderOpen, Zap, BrainCircuit, BarChart3, ArrowRight, Paintbrush, Search } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
 
-const categories = ['All', 'Basic Package', 'Standard Package', 'Enterprise Package']
+const categories = ['All', 'UI/UX', 'WEB DEVELOPMENT', 'AI', 'AUTOMATION']
 
 const services = [
   {
     id: 1,
-    category: 'Basic Package',
+    category: 'UI/UX',
     icon: Paintbrush,
     name: 'UI/UX Design',
     tagline: 'Interfaces people actually enjoy using.',
@@ -20,7 +20,7 @@ const services = [
   },
   {
     id: 2,
-    category: 'Basic Package',
+    category: 'WEB DEVELOPMENT',
     icon: Globe,
     name: 'Websites & Web Apps',
     tagline: 'Turn visitors into paying customers.',
@@ -32,7 +32,7 @@ const services = [
   },
   {
     id: 3,
-    category: 'Basic Package',
+    category: 'AUTOMATION',
     icon: Mail,
     name: 'Email Automation Engine',
     tagline: 'Nurture leads while you sleep.',
@@ -44,7 +44,7 @@ const services = [
   },
   {
     id: 4,
-    category: 'Basic Package',
+    category: 'AI',
     icon: Bot,
     name: 'AI Customer Service Bot',
     tagline: '24/7 support trained on your business.',
@@ -56,7 +56,7 @@ const services = [
   },
   {
     id: 5,
-    category: 'Standard Package',
+    category: 'WEB DEVELOPMENT',
     icon: Users,
     name: 'Custom CRM',
     tagline: 'Your sales process, fully digitized.',
@@ -68,7 +68,7 @@ const services = [
   },
   {
     id: 6,
-    category: 'Standard Package',
+    category: 'WEB DEVELOPMENT',
     icon: BookOpen,
     name: 'Custom LMS',
     tagline: 'Turn your expertise into scalable revenue.',
@@ -80,7 +80,7 @@ const services = [
   },
   {
     id: 7,
-    category: 'Standard Package',
+    category: 'WEB DEVELOPMENT',
     icon: FolderOpen,
     name: 'Custom DMS',
     tagline: 'End the chaos of shared drives.',
@@ -92,7 +92,7 @@ const services = [
   },
   {
     id: 8,
-    category: 'Enterprise Package',
+    category: 'AUTOMATION',
     icon: Zap,
     name: 'Workflow & Process Automation',
     tagline: 'Connect your tools. Kill the busywork.',
@@ -104,7 +104,7 @@ const services = [
   },
   {
     id: 9,
-    category: 'Enterprise Package',
+    category: 'AI',
     icon: BrainCircuit,
     name: 'Custom AI Agent',
     tagline: 'A digital employee that never stops.',
@@ -116,7 +116,7 @@ const services = [
   },
   {
     id: 10,
-    category: 'Enterprise Package',
+    category: 'AI',
     icon: BarChart3,
     name: 'Intelligent Reporting & Insights',
     tagline: 'Stop guessing. Start knowing.',
