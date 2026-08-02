@@ -473,78 +473,107 @@ section {
 }
 
 @media (max-width: 768px) {
-  /* Hide sidebar on mobile for better use of space */
-  aside[style*="position: sticky"] {
+  /* Hide sidebar completely on mobile */
+  aside[style*="background: #000"],
+  aside[style*="background: rgb(0, 0, 0)"] {
     display: none !important;
+  }
+  
+  /* Make page full width on mobile */
+  div[style*="display: flex"][style*="minHeight: 100vh"] {
+    flex-direction: column !important;
   }
   
   /* Main content full width on mobile */
   main[style*="flex: 1"] {
-    padding: 24px 16px !important;
-  }
-  
-  /* Dashboard Cards */
-  div[style*="gridTemplateColumns"] {
-    grid-template-columns: 1fr !important;
-  }
-  
-  /* Tabs scroll on mobile */
-  div[style*="tabs"] {
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  
-  /* Tab buttons smaller on mobile */
-  button[style*="tab"] {
-    font-size: 11px !important;
-    padding: 8px 16px !important;
-    white-space: nowrap;
-  }
-  
-  /* Cards stack on mobile */
-  div[style*="orderCard"],
-  div[style*="projectCard"],
-  div[style*="messageCard"] {
-    margin-bottom: 16px !important;
-  }
-  
-  /* Forms and inputs full width */
-  input[style*="width"],
-  textarea[style*="width"],
-  select[style*="width"] {
+    padding: 20px 16px !important;
     width: 100% !important;
   }
   
-  /* Action buttons stack on mobile */
-  div[style*="editActions"],
-  div[style*="orderActions"] {
+  /* Header stack vertically */
+  div[style*="header"] {
     flex-direction: column !important;
-    gap: 8px !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
   }
   
-  div[style*="editActions"] button,
-  div[style*="orderActions"] button {
+  /* User email smaller on mobile */
+  h1[style*="userEmail"],
+  h1[style*="fontSize: 22px"] {
+    font-size: 18px !important;
+  }
+  
+  /* Page titles smaller */
+  h1[style*="pageTitle"],
+  h1[style*="fontSize: 28px"] {
+    font-size: 22px !important;
+  }
+  
+  /* Stats grid single column */
+  div[style*="statsGrid"],
+  div[style*="gridTemplateColumns: repeat(auto-fit"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Cart summary full width */
+  div[style*="cartSummary"] {
+    width: 100% !important;
+    align-items: flex-start !important;
+  }
+  
+  /* Service selector stack vertically */
+  div[style*="selectorRow"] {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  
+  div[style*="selectorRow"] > * {
     width: 100% !important;
   }
   
-  /* Settings grid single column */
-  div[style*="settingsGrid"] {
+  /* Cart item stack on mobile */
+  div[style*="cartItem"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+  
+  /* Cart controls full width */
+  div[style*="cartControls"] {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  
+  /* Projects grid single column */
+  div[style*="projectsGrid"] {
     grid-template-columns: 1fr !important;
   }
   
-  /* Products grid single column */
-  div[style*="productsGrid"] {
-    grid-template-columns: 1fr !important;
+  /* Order card spacing */
+  div[style*="orderCard"] {
+    padding: 20px !important;
   }
   
-  /* Page title smaller on mobile */
-  h1[style*="pageTitle"] {
-    font-size: 24px !important;
+  /* Order header stack */
+  div[style*="orderHeader"] {
+    flex-direction: column !important;
+    gap: 12px !important;
   }
   
-  /* Section titles smaller */
-  h2[style*="sectionTitle"] {
-    font-size: 16px !important;
+  div[style*="orderHeaderRight"] {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  
+  /* Stat cards smaller padding */
+  div[style*="statCard"] {
+    padding: 20px !important;
+  }
+  
+  /* Empty state smaller padding */
+  div[style*="emptyState"],
+  div[style*="emptyCart"] {
+    padding: 40px 24px !important;
   }
 }
 
@@ -558,14 +587,22 @@ section {
     font-size: 20px !important;
   }
   
-  button {
-    font-size: 12px !important;
-    padding: 10px 16px !important;
+  /* Smaller cards */
+  div[style*="Card"],
+  div[style*="padding: 28px"] {
+    padding: 16px !important;
   }
   
-  /* Smaller cards */
-  div[style*="Card"] {
-    padding: 16px !important;
+  /* Smaller stat values */
+  p[style*="statValue"],
+  p[style*="fontSize: 32px"] {
+    font-size: 24px !important;
+  }
+  
+  /* Cart total smaller */
+  p[style*="cartTotal"],
+  p[style*="fontSize: 28px"] {
+    font-size: 22px !important;
   }
 }
 
