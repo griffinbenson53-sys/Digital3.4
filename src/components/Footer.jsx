@@ -95,18 +95,31 @@ export default function Footer() {
             <p style={styles.colTitle}>Services</p>
             <ul style={styles.linkList}>
               {[
-                'Performance Websites',
-                'Email Automation',
-                'AI Customer Bots',
-                'Custom CRM / LMS / DMS',
+                'UI/UX Design',
+                'Websites & Web Apps',
+                'Web & Cloud Hosting',
+                'Custom CRM, LMS & DMS',
+                'AI Customer Service Bot',
                 'Workflow Automation',
-                'AI Agents',
               ].map(s => (
                 <li key={s}><a href="#services" style={styles.link}>{s}</a></li>
               ))}
             </ul>
           </div>
 
+          {/* Packages col */}
+          <div>
+            <p style={styles.colTitle}>Packages</p>
+            <ul style={styles.linkList}>
+              {[
+                'Basic Package',
+                'Standard Package',
+                'Enterprise Package',
+              ].map(s => (
+                <li key={s}><a href="#packages" style={styles.link}>{s}</a></li>
+              ))}
+            </ul>
+          </div>
           {/* Newsletter col */}
           <div>
             <p style={styles.colTitle}>Stay in the Loop</p>

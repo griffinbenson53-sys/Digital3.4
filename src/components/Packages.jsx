@@ -1,47 +1,45 @@
+import { useState, useEffect } from 'react'
 import { Check } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { supabase } from '../lib/supabase'
 import ScrollReveal from './ScrollReveal'
 
-const packages = [
-  {
-    name: 'Basic Package',
-    tag: 'Attract & Nurture',
-    desc: 'For startups and service businesses wanting to build a professional brand and capture leads automatically.',
-    features: [
-      'Performance Website',
-      'AI Customer Service Bot (Lead Qualifier)',
-      '3 Email Welcome & Nurture Automation Sequence',
-    ],
-    cta: 'Start Growing',
-    highlight: false,
-  },
-  {
-    name: 'Standard Package',
-    tag: 'Systemize & Scale',
-    desc: 'For established businesses with 5 to 20 employees drowning in operational chaos and spreadsheets.',
-    features: [
-      'Custom CRM or DMS (your choice)',
-      'Core Workflow Automation (Contract to Invoice)',
-      'Internal AI Assistant trained on your SOPs',
-    ],
-    cta: 'Get Organized',
-    highlight: true,
-  },
-  {
-    name: 'Enterprise Package',
-    tag: 'Your Entire Business Brain',
-    desc: 'For funded startups or companies launching a completely new, tech-enabled service line.',
-    features: [
-      'Custom Web Application (client portal)',
-      'Full Suite of AI Agents (Customer Service + Ops)',
-      'Custom LMS or DMS',
-      'End to End Email & Process Automation',
-    ],
-    cta: 'Go Full-Stack',
-    highlight: false,
-  },
-]
-
 export default function Packages() {
+  const navigate = useNavigate()
+  const [packages, setPackages] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    loadPackages()
+  }, [])
+
+  async function loadPackages() {
+    try {
+      const { data, error } = await supabase
+        .from('packages')
+        .select('*')
+        .eq('is_active', true)
+        .order('display_order')
+      
+      if (error) throw error
+      setPackages(data || [])
+    } catch (error) {
+      console.error('Error loading packages:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <section id="packages" style={{ background: '#f9f9f9', padding: '80px 0' }}>
+        <div className="container" style={{ textAlign: 'center' }}>
+          <p>Loading packages...</p>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="packages" style={{ background: '#f9f9f9' }}>
       <div className="container">
@@ -55,25 +53,41 @@ export default function Packages() {
 
         <div style={styles.grid}>
           {packages.map((pkg, i) => (
-            <ScrollReveal key={pkg.name} delay={i * 100}>
+            <ScrollReveal key={pkg.id} delay={i * 100}>
               <div
                 style={{
                   ...styles.card,
-                  ...(pkg.highlight ? styles.cardHighlight : {}),
+                  ...(pkg.is_highlighted ? styles.cardHighlight : {}),
                   height: '100%',
                 }}
               >
-                {pkg.highlight && (
+                {pkg.is_highlighted && (
                   <div style={styles.badge}>Most Popular</div>
                 )}
-                <p style={{ ...styles.tag, ...(pkg.highlight ? styles.tagDark : {}) }}>
+                <p style={{ ...styles.tag, ...(pkg.is_highlighted ? styles.tagDark : {}) }}>
                   {pkg.tag}
                 </p>
-                <h3 style={{ ...styles.cardTitle, ...(pkg.highlight ? styles.cardTitleDark : {}) }}>
+                <h3 style={{ ...styles.cardTitle, ...(pkg.is_highlighted ? styles.cardTitleDark : {}) }}>
                   {pkg.name}
                 </h3>
-                <p style={{ ...styles.cardDesc, ...(pkg.highlight ? styles.cardDescDark : {}) }}>
-                  {pkg.desc}
+                {pkg.promotional_price && (
+                  <div style={styles.priceContainer}>
+                    <p style={{ ...styles.originalPrice, ...(pkg.is_highlighted ? { color: '#808080' } : {}) }}>
+                      MK {Number(pkg.price).toLocaleString()}
+                    </p>
+                    <p style={{ ...styles.price, ...(pkg.is_highlighted ? styles.priceDark : {}) }}>
+                      MK {Number(pkg.promotional_price).toLocaleString()}
+                    </p>
+                    <span style={styles.saveLabel}>SAVE MK {(Number(pkg.price) - Number(pkg.promotional_price)).toLocaleString()}</span>
+                  </div>
+                )}
+                {!pkg.promotional_price && (
+                  <p style={{ ...styles.price, ...(pkg.is_highlighted ? styles.priceDark : {}) }}>
+                    MK {Number(pkg.price).toLocaleString()}
+                  </p>
+                )}
+                <p style={{ ...styles.cardDesc, ...(pkg.is_highlighted ? styles.cardDescDark : {}) }}>
+                  {pkg.description}
                 </p>
                 <ul style={styles.features}>
                   {pkg.features.map((f) => (
@@ -81,20 +95,20 @@ export default function Packages() {
                       <Check
                         size={16}
                         strokeWidth={2.5}
-                        style={{ ...(pkg.highlight ? { color: '#fff' } : { color: '#000' }), flexShrink: 0, marginTop: '2px' }}
+                        style={{ ...(pkg.is_highlighted ? { color: '#fff' } : { color: '#000' }), flexShrink: 0, marginTop: '2px' }}
                       />
-                      <span style={{ ...styles.featureText, ...(pkg.highlight ? styles.featureTextDark : {}) }}>
+                      <span style={{ ...styles.featureText, ...(pkg.is_highlighted ? styles.featureTextDark : {}) }}>
                         {f}
                       </span>
                     </li>
                   ))}
                 </ul>
                 <button
-                  className={pkg.highlight ? 'btn-white' : 'btn-primary'}
+                  className={pkg.is_highlighted ? 'btn-white' : 'btn-primary'}
                   style={{ width: '100%', marginTop: '32px' }}
-                  onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => navigate('/login')}
                 >
-                  {pkg.cta}
+                  Get Started
                 </button>
               </div>
             </ScrollReveal>
@@ -144,6 +158,38 @@ const styles = {
   cardHighlight: {
     background: '#000',
     border: '1px solid #000',
+  },
+  priceContainer: {
+    marginBottom: '20px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+  },
+  originalPrice: {
+    fontSize: '16px',
+    fontWeight: '600',
+    color: '#808080',
+    textDecoration: 'line-through',
+  },
+  price: {
+    fontSize: '28px',
+    fontWeight: '900',
+    color: '#000',
+    marginBottom: '4px',
+  },
+  priceDark: {
+    color: '#fff',
+  },
+  saveLabel: {
+    display: 'inline-block',
+    background: '#00c853',
+    color: '#fff',
+    fontSize: '10px',
+    fontWeight: '700',
+    letterSpacing: '0.1em',
+    textTransform: 'uppercase',
+    padding: '4px 10px',
+    alignSelf: 'flex-start',
   },
   badge: {
     position: 'absolute',

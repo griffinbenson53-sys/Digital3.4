@@ -1,7 +1,12 @@
+/* Dashboard page wrapper */
 .dashboard-page {
   display: flex;
   min-height: 100vh;
   background: #f9f9f9;
+}
+
+.dashboard-page > main {
+  flex: 1;
 }
 
 .dashboard-overlay {
@@ -177,131 +182,12 @@
   border-bottom: 1px solid #e0e0e0;
 }
 
-/* Stats grid and cards */
-[style*="statsGrid"],
-[style*="gridTemplateColumns: repeat(auto-fit"] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2px;
-  margin-bottom: 32px;
-}
-
-[style*="statCard"] {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 28px;
-}
-
-/* Service selector */
-[style*="serviceSelector"] {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 32px;
-  margin-bottom: 32px;
-}
-
-[style*="selectorRow"] {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-[style*="serviceDropdown"],
-[style*="customInput"] {
-  flex: 1;
-  padding: 14px 16px;
-  font-size: 14px;
-  font-family: inherit;
-  border: 1px solid #e0e0e0;
-  background: #fff;
-  color: #000;
-}
-
-[style*="serviceDropdown"] {
-  cursor: pointer;
-}
-
-/* Cart items */
-[style*="cartItems"] {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-[style*="cartItem"] {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-[style*="cartControls"] {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Cart summary */
-[style*="cartSummary"] {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-/* Orders */
-[style*="orderCard"] {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 28px;
-}
-
-[style*="orderHeader"] {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 16px;
-}
-
-[style*="orderHeaderRight"] {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Projects */
-[style*="projectsGrid"] {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2px;
-}
-
-[style*="projectCard"] {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 28px;
-}
-
-/* Empty states */
-[style*="emptyState"],
-[style*="emptyCart"] {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 64px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 /* Mobile Responsive */
 @media (max-width: 768px) {
+  .dashboard-page {
+    flex-direction: column;
+  }
+  
   .dashboard-overlay {
     display: block;
   }
@@ -325,94 +211,95 @@
   }
   
   .dashboard-main {
-    padding: 24px 16px;
+    padding: 24px 16px !important;
     width: 100%;
   }
   
   .dashboard-header {
-    flex-direction: column;
+    flex-direction: column !important;
     gap: 16px;
     margin-bottom: 32px;
     padding-bottom: 24px;
   }
-  
-  /* Stats grid single column */
-  [style*="statsGrid"],
-  [style*="gridTemplateColumns: repeat(auto-fit"] {
-    grid-template-columns: 1fr !important;
+}
+
+/* Prevent email overflow on mobile */
+@media (max-width: 768px) {
+  .dashboard-header h1,
+  .dashboard-header p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
   }
   
-  /* Cart summary */
-  [style*="cartSummary"] {
-    width: 100%;
-    align-items: flex-start !important;
+  /* Specifically target email heading */
+  [style*="userEmail"],
+  [style*="fontSize: 22px"] {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.02em;
   }
   
-  /* Service selector stack */
-  [style*="selectorRow"] {
-    flex-direction: column !important;
-  }
-  
-  [style*="selectorRow"] > * {
-    width: 100% !important;
-  }
-  
-  /* Cart item stack */
-  [style*="cartItem"] {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 16px !important;
-  }
-  
-  [style*="cartControls"] {
-    width: 100%;
-    justify-content: space-between !important;
-  }
-  
-  /* Projects grid */
-  [style*="projectsGrid"] {
-    grid-template-columns: 1fr !important;
-  }
-  
-  /* Order cards */
-  [style*="orderCard"] {
-    padding: 20px !important;
-  }
-  
-  [style*="orderHeader"] {
-    flex-direction: column !important;
-    gap: 12px !important;
-  }
-  
-  [style*="orderHeaderRight"] {
-    width: 100%;
-    justify-content: space-between !important;
-  }
-  
-  /* Stat cards */
-  [style*="statCard"] {
-    padding: 20px !important;
-  }
-  
-  /* Empty states */
-  [style*="emptyState"],
-  [style*="emptyCart"] {
-    padding: 40px 24px !important;
+  /* Page titles */
+  [style*="pageTitle"],
+  [style*="fontSize: 28px"] {
+    font-size: 20px !important;
   }
 }
 
 @media (max-width: 480px) {
-  .dashboard-main {
-    padding: 16px 12px;
+  [style*="userEmail"],
+  [style*="fontSize: 22px"] {
+    font-size: 10px !important;
   }
   
-  .dashboard-sidebar {
-    width: 260px;
+  [style*="pageTitle"],
+  [style*="fontSize: 28px"] {
+    font-size: 18px !important;
+  }
+}
+
+/* Service selector mobile fix */
+@media (max-width: 768px) {
+  /* Service selector container */
+  [style*="serviceSelector"] {
+    padding: 20px !important;
   }
   
-  /* Cards */
-  [style*="Card"],
-  [style*="padding: 28px"] {
-    padding: 16px !important;
+  /* Service selector row - stack on mobile */
+  [style*="selectorRow"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  
+  [style*="selectorRow"] > select,
+  [style*="selectorRow"] > input,
+  [style*="selectorRow"] > button {
+    width: 100% !important;
+    flex: none !important;
+    max-width: 100% !important;
+  }
+  
+  /* Make buttons smaller on mobile */
+  [style*="selectorRow"] button,
+  [style*="selectorRow"] .btn-primary {
+    white-space: normal !important;
+    text-align: center !important;
+    padding: 10px 16px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.08em !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+  
+  /* Make icon smaller */
+  [style*="selectorRow"] button svg {
+    width: 14px !important;
+    height: 14px !important;
   }
 }

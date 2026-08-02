@@ -18,6 +18,50 @@ export default function Dashboard() {
   const [customServiceName, setCustomServiceName] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
+  const packages = [
+    {
+      id: 'pkg-basic',
+      name: 'Basic Package',
+      tag: 'Attract & Nurture',
+      desc: 'For startups and service businesses wanting to build a professional brand and capture leads automatically.',
+      features: [
+        'Performance Website',
+        'AI Customer Service Bot (Lead Qualifier)',
+        '3 Email Welcome & Nurture Automation Sequence',
+      ],
+      price: 0, // Custom pricing
+      category: 'Package',
+    },
+    {
+      id: 'pkg-standard',
+      name: 'Standard Package',
+      tag: 'Systemize & Scale',
+      desc: 'For established businesses with 5 to 20 employees drowning in operational chaos and spreadsheets.',
+      features: [
+        'Custom CRM or DMS (your choice)',
+        'Core Workflow Automation (Contract to Invoice)',
+        'Internal AI Assistant trained on your SOPs',
+      ],
+      price: 0,
+      category: 'Package',
+      highlight: true,
+    },
+    {
+      id: 'pkg-enterprise',
+      name: 'Enterprise Package',
+      tag: 'Your Entire Business Brain',
+      desc: 'For funded startups or companies launching a completely new, tech-enabled service line.',
+      features: [
+        'Custom Web Application (client portal)',
+        'Full Suite of AI Agents (Customer Service + Ops)',
+        'Custom LMS or DMS',
+        'End to End Email & Process Automation',
+      ],
+      price: 0,
+      category: 'Package',
+    },
+  ]
+
   const loadServices = useCallback(async () => {
     const { data } = await supabase
       .from('services')
@@ -106,7 +150,7 @@ export default function Dashboard() {
   }
 
   const totalAmount = cart.reduce((sum, item) => sum + ((item.price || 0) * item.quantity), 0)
-  const hasCustomServices = cart.some(item => item.is_custom)
+  const hasCustomServices = cart.some(item => item.is_custom || item.is_package)
 
   async function handleCheckout() {
     if (cart.length === 0) return
@@ -128,7 +172,8 @@ export default function Dashboard() {
           service_name: item.name,
           price: item.price || 0,
           quantity: item.quantity,
-          is_custom: item.is_custom || false
+          is_custom: item.is_custom || false,
+          is_package: item.is_package || false
         })),
         total_amount: totalAmount,
         status: 'pending',
@@ -145,6 +190,9 @@ export default function Dashboard() {
 
       // Build WhatsApp message
       const serviceList = cart.map(item => {
+        if (item.is_package) {
+          return `• ${item.name} (Package) x${item.quantity} - Custom Quote`
+        }
         if (item.is_custom) {
           return `• ${item.name} (Custom Request) x${item.quantity} - Price TBD`
         }
@@ -207,9 +255,14 @@ export default function Dashboard() {
           <Menu size={24} />
         </button>
         <Link to="/" className="dashboard-mobile-logo">
-          <span className="dashboard-mobile-logo-text">
-            DIGITAL <span className="dashboard-logo-accent">3.4</span>
-          </span>
+          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: '1.1' }}>
+            <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.12em', lineHeight: '1', marginBottom: '3px', color: '#fff' }}>
+              DIGITAL <span className="dashboard-logo-accent">3.4</span>
+            </span>
+            <span style={{ fontSize: '8px', fontWeight: '300', letterSpacing: '0.2em', color: '#606060', lineHeight: '1' }}>
+              TECHNOLOGIES
+            </span>
+          </div>
         </Link>
       </div>
 
@@ -224,6 +277,7 @@ export default function Dashboard() {
         <nav className="dashboard-nav">
           {[
             { icon: LayoutDashboard, label: 'Overview', view: 'overview' },
+            { icon: Package, label: 'Packages', view: 'packages' },
             { icon: Package, label: 'Services', view: 'services' },
             { icon: ShoppingCart, label: 'Orders', view: 'orders' },
             { icon: FileText, label: 'Projects', view: 'projects' },
@@ -305,6 +359,101 @@ export default function Dashboard() {
           </>
         )}
 
+        {/* Packages View */}
+        {activeView === 'packages' && (
+          <>
+            <div style={styles.header}>
+              <div>
+                <h1 style={styles.pageTitle}>Choose a Package</h1>
+                <p style={styles.pageDesc}>Select a complete solution tailored to your needs</p>
+              </div>
+            </div>
+
+            <div style={styles.servicesGrid}>
+              {packages.map(pkg => (
+                <div key={pkg.id} style={{
+                  ...styles.serviceCard,
+                  ...(pkg.highlight ? { background: '#000', border: '1px solid #000' } : {})
+                }}>
+                  {pkg.highlight && (
+                    <div style={{
+                      position: 'absolute',
+                      top: '-12px',
+                      left: '24px',
+                      background: '#fff',
+                      color: '#000',
+                      fontSize: '10px',
+                      fontWeight: '700',
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      padding: '4px 12px',
+                      border: '1px solid #e0e0e0',
+                    }}>
+                      Most Popular
+                    </div>
+                  )}
+                  <div>
+                    <p style={{
+                      fontSize: '10px',
+                      fontWeight: '700',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      color: pkg.highlight ? '#808080' : '#808080',
+                      marginBottom: '8px',
+                    }}>
+                      {pkg.tag}
+                    </p>
+                    <h3 style={{
+                      ...styles.serviceName,
+                      color: pkg.highlight ? '#fff' : '#000'
+                    }}>
+                      {pkg.name}
+                    </h3>
+                    <p style={{
+                      fontSize: '13px',
+                      color: pkg.highlight ? '#a0a0a0' : '#606060',
+                      marginBottom: '16px',
+                      lineHeight: '1.6',
+                      borderBottom: pkg.highlight ? '1px solid #222' : '1px solid #e0e0e0',
+                      paddingBottom: '16px',
+                    }}>
+                      {pkg.desc}
+                    </p>
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
+                      {pkg.features.map((f, i) => (
+                        <li key={i} style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '8px',
+                          fontSize: '13px',
+                          color: pkg.highlight ? '#c0c0c0' : '#404040'
+                        }}>
+                          <span style={{ color: pkg.highlight ? '#fff' : '#000', marginTop: '2px' }}>✓</span>
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p style={{
+                      ...styles.servicePrice,
+                      color: pkg.highlight ? '#fff' : '#000'
+                    }}>
+                      Custom Quote
+                    </p>
+                  </div>
+                  <button
+                    className={pkg.highlight ? 'btn-white' : 'btn-primary'}
+                    style={{ width: '100%', marginTop: 'auto' }}
+                    onClick={() => addToCart({ ...pkg, is_package: true })}
+                    disabled={cart.some(item => item.id === pkg.id)}
+                  >
+                    {cart.some(item => item.id === pkg.id) ? 'In Cart' : 'Add to Cart'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
         {/* Services View */}
         {activeView === 'services' && (
           <>
@@ -363,7 +512,6 @@ export default function Dashboard() {
                   className="btn-primary"
                   onClick={handleAddService}
                   disabled={!selectedService || (selectedService === 'other' && !customServiceName.trim())}
-                  style={{ whiteSpace: 'nowrap' }}
                 >
                   <Plus size={16} /> Add to Cart
                 </button>
@@ -381,6 +529,7 @@ export default function Dashboard() {
                         <h3 style={styles.cartItemName}>
                           {item.name}
                           {item.is_custom && <span style={styles.customBadge}>Custom</span>}
+                          {item.is_package && <span style={{...styles.customBadge, background: '#0066ff'}}>Package</span>}
                         </h3>
                         <p style={styles.cartItemCategory}>{item.category}</p>
                         <p style={styles.cartItemPrice}>
@@ -479,6 +628,7 @@ export default function Dashboard() {
                         <p key={i} style={styles.orderService}>
                           • {svc.service_name} x{svc.quantity}
                           {svc.is_custom && <span style={styles.customBadgeSmall}> CUSTOM</span>}
+                          {svc.is_package && <span style={{...styles.customBadgeSmall, background: '#0066ff'}}> PACKAGE</span>}
                         </p>
                       ))}
                     </div>

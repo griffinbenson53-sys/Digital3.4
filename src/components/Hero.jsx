@@ -150,8 +150,11 @@ export default function Hero() {
       </div>
 
       <div className="hero-scroll" style={styles.scrollHint}>
-        <span style={styles.scrollText}>Scroll</span>
-        <div className="hero-scroll-line" style={styles.scrollLine} />
+        <div style={styles.arrowsContainer}>
+          <div className="hero-scroll-arrow" style={styles.arrow}>▼</div>
+          <div className="hero-scroll-arrow" style={{...styles.arrow, animationDelay: '0.15s'}}>▼</div>
+          <div className="hero-scroll-arrow" style={{...styles.arrow, animationDelay: '0.3s'}}>▼</div>
+        </div>
       </div>
     </section>
   )
@@ -246,25 +249,23 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: '6px',
+    gap: '2px',
     zIndex: 2,
     pointerEvents: 'none',
-    background: '#fff',
-    padding: '10px 16px 14px',
+    padding: '10px 16px',
   },
-  scrollText: {
-    fontSize: '10px',
-    letterSpacing: '0.2em',
-    textTransform: 'uppercase',
-    color: '#000',
-    whiteSpace: 'nowrap',
-    fontWeight: '600',
+  arrowsContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '-4px',
   },
-  scrollLine: {
-    width: '1px',
-    height: 'clamp(24px, 6vw, 32px)',
-    background: 'linear-gradient(to bottom, #000, transparent)',
-    transformOrigin: 'top',
+  arrow: {
+    fontSize: '16px',
+    color: '#fff',
+    opacity: 0.6,
+    animation: 'bounceArrow 1.5s ease-in-out infinite',
+    lineHeight: '0.8',
   },
   socialContainer: {
     marginTop: 'clamp(28px, 6vw, 48px)',

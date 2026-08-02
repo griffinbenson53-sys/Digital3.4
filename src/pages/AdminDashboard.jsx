@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { LogOut, Package, CheckCircle, XCircle, Edit2, Save, Mail, Settings, Users, ShoppingBag, Plus, Trash2, Image } from 'lucide-react'
+import './AdminDashboard.css'
 
 export default function AdminDashboard() {
   const { user } = useAuth()

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Globe, Mail, Bot, Users, BookOpen, FolderOpen, Zap, BrainCircuit, BarChart3, ArrowRight, Paintbrush, Search } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
 
-const categories = ['All', 'UI/UX', 'WEB DEVELOPMENT', 'AI', 'AUTOMATION']
+const categories = ['All', 'UI/UX', 'WEB DEVELOPMENT', 'SYSTEMS DEVELOPMENT', 'AI', 'AUTOMATION', 'HOSTING']
 
 const services = [
   {
@@ -31,6 +31,18 @@ const services = [
     badge: 'Popular',
   },
   {
+    id: 11,
+    category: 'HOSTING',
+    icon: Globe,
+    name: 'Web & Cloud Hosting',
+    tagline: 'Fast, secure, and always online.',
+    description:
+      'Enterprise-grade hosting solutions for your websites and applications. From shared hosting to dedicated cloud servers — we handle the infrastructure so you can focus on your business.',
+    features: ['99.9% uptime guarantee', 'Daily backups', 'SSL certificates included', 'Cloud scalability', '24/7 monitoring', 'Email hosting', 'Domain management'],
+    tech: 'AWS · DigitalOcean · Cloudflare · cPanel',
+    badge: null,
+  },
+  {
     id: 3,
     category: 'AUTOMATION',
     icon: Mail,
@@ -56,9 +68,9 @@ const services = [
   },
   {
     id: 5,
-    category: 'WEB DEVELOPMENT',
+    category: 'SYSTEMS DEVELOPMENT',
     icon: Users,
-    name: 'Custom CRM',
+    name: 'Custom Customer Relationship Management',
     tagline: 'Your sales process, fully digitized.',
     description:
       'A CRM built around your exact workflow — track deals, automate follow-ups, manage contacts, and get full pipeline visibility without forcing your team into an off-the-shelf box.',
@@ -68,9 +80,9 @@ const services = [
   },
   {
     id: 6,
-    category: 'WEB DEVELOPMENT',
+    category: 'SYSTEMS DEVELOPMENT',
     icon: BookOpen,
-    name: 'Custom LMS',
+    name: 'Custom Learning Management System',
     tagline: 'Turn your expertise into scalable revenue.',
     description:
       'A branded learning platform where you can sell courses, train employees, and track progress. Video lessons, quizzes, certificates, and drip content — all under your brand.',
@@ -80,9 +92,9 @@ const services = [
   },
   {
     id: 7,
-    category: 'WEB DEVELOPMENT',
+    category: 'SYSTEMS DEVELOPMENT',
     icon: FolderOpen,
-    name: 'Custom DMS',
+    name: 'Custom Document Management System',
     tagline: 'End the chaos of shared drives.',
     description:
       'A secure, cloud-based document system with version control, role-based permissions, and smart search. Store, collaborate, and share files without losing track of anything.',

@@ -14,7 +14,7 @@ export default function Contact() {
   async function handleSubmit(e) {
     e.preventDefault()
     setLoading(true)
-    
+
     try {
       const { error } = await supabase
         .from('contact_messages')
@@ -61,10 +61,13 @@ export default function Contact() {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div style={styles.grid}>
           <div style={styles.left}>
-            <span style={styles.eyebrow}>Get In Touch</span>
-            <h2 style={styles.title}>Ready to Automate Your Business?</h2>
+            <span style={styles.eyebrow}>Support</span>
+            <h2 style={styles.title}>Need Help?</h2>
             <p style={styles.body}>
-              Drop us a message and we'll get back to you within 24 hours with a clear plan of action.
+              Have questions or need support? Send us a message and we'll get back to you within 24 hours.
+            </p>
+            <p style={{ ...styles.body, fontSize: '14px', marginTop: '16px', color: '#a0a0a0' }}>
+              To order packages or services, please <a href="/login" style={{ color: '#fff', textDecoration: 'underline' }}>login to your client dashboard</a>.
             </p>
             <div style={styles.infoBlock}>
               <p style={styles.infoLabel}>Email</p>
@@ -154,9 +157,9 @@ export default function Contact() {
                     style={{ ...styles.input, resize: 'vertical' }}
                   />
                 </div>
-                <button 
-                  type="submit" 
-                  className="btn-primary" 
+                <button
+                  type="submit"
+                  className="btn-primary"
                   style={{ width: '100%', marginTop: '8px' }}
                   disabled={loading}
                 >

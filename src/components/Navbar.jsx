@@ -4,36 +4,42 @@ import { Menu, X, ChevronDown } from 'lucide-react'
 
 const servicesMenu = [
   {
-    group: 'Tier 1 — Foundation',
+    group: 'UI/UX & Web',
     items: [
       { label: 'UI/UX Design', href: '#services' },
-      { label: 'Performance Websites & Web Apps', href: '#services' },
-      { label: 'Email Automation Engines', href: '#services' },
-      { label: 'AI Customer Service Bots', href: '#services' },
+      { label: 'Websites & Web Apps', href: '#services' },
+      { label: 'Web & Cloud Hosting', href: '#services' },
     ],
   },
   {
-    group: 'Tier 2 — Operating System',
+    group: 'Systems Development',
     items: [
-      { label: 'Custom CRM', href: '#services' },
-      { label: 'Custom LMS', href: '#services' },
-      { label: 'Custom DMS', href: '#services' },
+      { label: 'Custom Customer Relationship Management', href: '#services' },
+      { label: 'Custom Learning Management System', href: '#services' },
+      { label: 'Custom Document Management System', href: '#services' },
     ],
   },
   {
-    group: 'Tier 3 — Autopilot',
+    group: 'AI Solutions',
     items: [
-      { label: 'Workflow & Process Automation', href: '#services' },
-      { label: 'Custom AI Agents & Assistants', href: '#services' },
+      { label: 'AI Customer Service Bot', href: '#services' },
+      { label: 'Custom AI Agent', href: '#services' },
       { label: 'Intelligent Reporting & Insights', href: '#services' },
+    ],
+  },
+  {
+    group: 'Automation',
+    items: [
+      { label: 'Email Automation Engine', href: '#services' },
+      { label: 'Workflow & Process Automation', href: '#services' },
     ],
   },
 ]
 
 const packagesMenu = [
-  { label: 'Growth Engine', sub: 'Attract & Nurture', href: '#packages' },
-  { label: 'Operations Command Center', sub: 'Systemize & Scale', href: '#packages' },
-  { label: 'Full-Stack AI Company', sub: 'Your Entire Business Brain', href: '#packages' },
+  { label: 'Basic Package', sub: 'Attract & Nurture', href: '#packages' },
+  { label: 'Standard Package', sub: 'Systemize & Scale', href: '#packages' },
+  { label: 'Enterprise Package', sub: 'Your Entire Business Brain', href: '#packages' },
 ]
 
 const productsMenu = [

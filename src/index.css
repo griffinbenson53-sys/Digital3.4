@@ -145,6 +145,17 @@ section {
   50%       { opacity: 1;   transform: scaleY(1.15); }
 }
 
+@keyframes bounceArrow {
+  0%, 100% { 
+    opacity: 0.6; 
+    transform: translateY(0); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: translateY(6px); 
+  }
+}
+
 .hero-eyebrow {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
@@ -212,10 +223,6 @@ section {
   .hero-explore {
     width: auto !important;
     display: inline-block !important;
-  }
-  /* Hide scroll indicator on small screens where content fills viewport */
-  .hero-scroll {
-    display: none !important;
   }
 }
 
@@ -402,10 +409,6 @@ section {
   .hero-actions button {
     width: 100% !important;
     justify-content: center !important;
-  }
-  
-  .hero-scroll {
-    display: none !important;
   }
   
   /* Keep social icons small on mobile */
@@ -675,5 +678,26 @@ section {
     bottom: 0;
     background: rgba(0, 0, 0, 0.5);
     z-index: 150;
+  }
+}
+
+/* Cookie Banner Mobile Responsiveness */
+@media (max-width: 640px) {
+  /* Stack content vertically on mobile */
+  div[style*="banner"] > div {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 20px 16px !important;
+  }
+  
+  /* Full width buttons */
+  div[style*="actions"] {
+    width: 100%;
+    flex-direction: column !important;
+  }
+  
+  div[style*="actions"] button {
+    width: 100% !important;
+    justify-content: center;
   }
 }
