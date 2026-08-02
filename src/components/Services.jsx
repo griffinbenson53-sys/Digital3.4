@@ -171,10 +171,11 @@ export default function Services() {
           <p style={styles.sub}>
             Custom-built systems for every layer of your business.
           </p>
-          <div style={styles.filters}>
+          <div style={styles.filters} className="services-filters">
             {categories.map(cat => (
               <button
                 key={cat}
+                className="services-filter-btn"
                 style={{ ...styles.filterBtn, ...(active === cat ? styles.filterBtnActive : {}) }}
                 onClick={() => setActive(cat)}
               >
@@ -184,7 +185,7 @@ export default function Services() {
           </div>
 
           {/* Search bar */}
-          <div style={styles.searchWrap}>
+          <div style={styles.searchWrap} className="services-search-wrap">
             <Search size={16} style={styles.searchIcon} />
             <input
               type="text"
@@ -298,6 +299,7 @@ const styles = {
     gap: '4px',
     flexWrap: 'wrap',
     justifyContent: 'center',
+    width: '100%',
   },
   filterBtn: {
     padding: '10px 22px',
@@ -311,6 +313,8 @@ const styles = {
     cursor: 'pointer',
     fontFamily: 'inherit',
     transition: 'all 0.15s',
+    flexShrink: 0,
+    whiteSpace: 'nowrap',
   },
   filterBtnActive: {
     background: '#000',
