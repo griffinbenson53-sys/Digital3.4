@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { LogOut, LayoutDashboard, FileText, ShoppingCart, Package, X, Plus, Minus, Trash2, Menu } from 'lucide-react'
+import './Dashboard.css'
 
 export default function Dashboard() {
   const { user } = useAuth()
@@ -196,32 +197,31 @@ export default function Dashboard() {
   if (!user) return null
 
   return (
-    <div style={styles.page}>
+    <div className="dashboard-page">
       {/* Mobile Overlay */}
-      {mobileMenuOpen && <div style={styles.overlay} onClick={() => setMobileMenuOpen(false)} />}
+      {mobileMenuOpen && <div className="dashboard-overlay" onClick={() => setMobileMenuOpen(false)} />}
       
       {/* Mobile Header */}
-      <div style={styles.mobileHeader}>
-        <button style={styles.hamburger} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+      <div className="dashboard-mobile-header">
+        <button className="dashboard-hamburger" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           <Menu size={24} />
         </button>
-        <Link to="/" style={styles.mobileLogoLink}>
-          <span style={styles.mobileLogoText}>DIGITAL <span style={styles.logoAccent}>3.4</span></span>
+        <Link to="/" className="dashboard-mobile-logo">
+          <span className="dashboard-mobile-logo-text">
+            DIGITAL <span className="dashboard-logo-accent">3.4</span>
+          </span>
         </Link>
       </div>
 
       {/* Sidebar */}
-      <aside style={{
-        ...styles.sidebar,
-        ...(mobileMenuOpen ? styles.sidebarOpen : {})
-      }}>
-        <Link to="/" style={styles.sidebarLogo}>
-          <span style={styles.logoTop}>
-            DIGITAL <span style={styles.logoAccent}>3.4</span>
+      <aside className={`dashboard-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
+        <Link to="/" className="dashboard-sidebar-logo">
+          <span className="dashboard-logo-top">
+            DIGITAL <span className="dashboard-logo-accent">3.4</span>
           </span>
-          <span style={styles.logoBottom}>TECHNOLOGIES</span>
+          <span className="dashboard-logo-bottom">TECHNOLOGIES</span>
         </Link>
-        <nav style={styles.sidebarNav}>
+        <nav className="dashboard-nav">
           {[
             { icon: LayoutDashboard, label: 'Overview', view: 'overview' },
             { icon: Package, label: 'Services', view: 'services' },
@@ -230,10 +230,7 @@ export default function Dashboard() {
           ].map(item => (
             <button 
               key={item.label} 
-              style={{
-                ...styles.navItem,
-                ...(activeView === item.view ? styles.navItemActive : {})
-              }}
+              className={`dashboard-nav-item ${activeView === item.view ? 'active' : ''}`}
               onClick={() => {
                 setActiveView(item.view)
                 setMobileMenuOpen(false)
@@ -242,23 +239,23 @@ export default function Dashboard() {
               <item.icon size={18} strokeWidth={1.5} />
               <span>{item.label}</span>
               {item.view === 'services' && cart.length > 0 && (
-                <span style={styles.badge}>{cart.length}</span>
+                <span className="dashboard-nav-badge">{cart.length}</span>
               )}
             </button>
           ))}
         </nav>
-        <button style={styles.signOutBtn} onClick={handleSignOut}>
+        <button className="dashboard-signout" onClick={handleSignOut}>
           <LogOut size={18} strokeWidth={1.5} />
           <span>Sign Out</span>
         </button>
       </aside>
 
       {/* Main */}
-      <main style={styles.main}>
+      <main className="dashboard-main">
         {/* Overview */}
         {activeView === 'overview' && (
           <>
-            <div style={styles.header}>
+            <div className="dashboard-header">
               <div>
                 <p style={styles.greeting}>Welcome back</p>
                 <h1 style={styles.userEmail}>{user?.email}</h1>
