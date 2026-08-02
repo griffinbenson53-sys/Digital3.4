@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { LogOut, LayoutDashboard, FileText, ShoppingCart, Package, X, Plus, Minus, Trash2 } from 'lucide-react'
+import { LogOut, LayoutDashboard, FileText, ShoppingCart, Package, X, Plus, Minus, Trash2, Menu } from 'lucide-react'
 
 export default function Dashboard() {
   const { user } = useAuth()
@@ -15,6 +15,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false)
   const [selectedService, setSelectedService] = useState('')
   const [customServiceName, setCustomServiceName] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const loadServices = useCallback(async () => {
     const { data } = await supabase
@@ -196,8 +197,24 @@ export default function Dashboard() {
 
   return (
     <div style={styles.page}>
+      {/* Mobile Overlay */}
+      {mobileMenuOpen && <div style={styles.overlay} onClick={() => setMobileMenuOpen(false)} />}
+      
+      {/* Mobile Header */}
+      <div style={styles.mobileHeader}>
+        <button style={styles.hamburger} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <Menu size={24} />
+        </button>
+        <Link to="/" style={styles.mobileLogoLink}>
+          <span style={styles.mobileLogoText}>DIGITAL <span style={styles.logoAccent}>3.4</span></span>
+        </Link>
+      </div>
+
       {/* Sidebar */}
-      <aside style={styles.sidebar}>
+      <aside style={{
+        ...styles.sidebar,
+        ...(mobileMenuOpen ? styles.sidebarOpen : {})
+      }}>
         <Link to="/" style={styles.sidebarLogo}>
           <span style={styles.logoTop}>
             DIGITAL <span style={styles.logoAccent}>3.4</span>
@@ -217,7 +234,10 @@ export default function Dashboard() {
                 ...styles.navItem,
                 ...(activeView === item.view ? styles.navItemActive : {})
               }}
-              onClick={() => setActiveView(item.view)}
+              onClick={() => {
+                setActiveView(item.view)
+                setMobileMenuOpen(false)
+              }}
             >
               <item.icon size={18} strokeWidth={1.5} />
               <span>{item.label}</span>
@@ -528,6 +548,44 @@ const styles = {
     minHeight: '100vh',
     background: '#f9f9f9',
   },
+  overlay: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: 'rgba(0, 0, 0, 0.5)',
+    zIndex: 150,
+  },
+  mobileHeader: {
+    display: 'none',
+    position: 'sticky',
+    top: 0,
+    zIndex: 100,
+    background: '#000',
+    padding: '16px',
+    alignItems: 'center',
+    gap: '16px',
+  },
+  hamburger: {
+    background: 'none',
+    border: 'none',
+    color: '#fff',
+    cursor: 'pointer',
+    padding: '8px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mobileLogoLink: {
+    textDecoration: 'none',
+  },
+  mobileLogoText: {
+    color: '#fff',
+    fontSize: '14px',
+    fontWeight: '800',
+    letterSpacing: '0.12em',
+  },
   sidebar: {
     width: '240px',
     background: '#000',
@@ -538,6 +596,9 @@ const styles = {
     top: 0,
     height: '100vh',
     flexShrink: 0,
+  },
+  sidebarOpen: {
+    transform: 'translateX(0)',
   },
   sidebarLogo: {
     display: 'flex',
