@@ -462,3 +462,140 @@ section {
     justify-content: flex-start !important;
   }
 }
+
+
+/* Dashboard Mobile Responsiveness */
+@media (max-width: 1024px) {
+  /* Admin Dashboard Sidebar */
+  aside[style*="width: 240px"] {
+    width: 200px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide sidebar on mobile for better use of space */
+  aside[style*="position: sticky"] {
+    display: none !important;
+  }
+  
+  /* Main content full width on mobile */
+  main[style*="flex: 1"] {
+    padding: 24px 16px !important;
+  }
+  
+  /* Dashboard Cards */
+  div[style*="gridTemplateColumns"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Tabs scroll on mobile */
+  div[style*="tabs"] {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Tab buttons smaller on mobile */
+  button[style*="tab"] {
+    font-size: 11px !important;
+    padding: 8px 16px !important;
+    white-space: nowrap;
+  }
+  
+  /* Cards stack on mobile */
+  div[style*="orderCard"],
+  div[style*="projectCard"],
+  div[style*="messageCard"] {
+    margin-bottom: 16px !important;
+  }
+  
+  /* Forms and inputs full width */
+  input[style*="width"],
+  textarea[style*="width"],
+  select[style*="width"] {
+    width: 100% !important;
+  }
+  
+  /* Action buttons stack on mobile */
+  div[style*="editActions"],
+  div[style*="orderActions"] {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  div[style*="editActions"] button,
+  div[style*="orderActions"] button {
+    width: 100% !important;
+  }
+  
+  /* Settings grid single column */
+  div[style*="settingsGrid"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Products grid single column */
+  div[style*="productsGrid"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Page title smaller on mobile */
+  h1[style*="pageTitle"] {
+    font-size: 24px !important;
+  }
+  
+  /* Section titles smaller */
+  h2[style*="sectionTitle"] {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small mobile adjustments */
+  main[style*="flex: 1"] {
+    padding: 16px 12px !important;
+  }
+  
+  h1[style*="pageTitle"] {
+    font-size: 20px !important;
+  }
+  
+  button {
+    font-size: 12px !important;
+    padding: 10px 16px !important;
+  }
+  
+  /* Smaller cards */
+  div[style*="Card"] {
+    padding: 16px !important;
+  }
+}
+
+/* Client Dashboard Specific */
+@media (max-width: 768px) {
+  /* Dashboard header */
+  div[style*="dashboardHeader"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+  
+  /* Stats cards */
+  div[style*="statsGrid"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Order history table */
+  table {
+    font-size: 12px !important;
+  }
+  
+  table th,
+  table td {
+    padding: 8px 4px !important;
+  }
+  
+  /* Hide less important columns on mobile */
+  table th:nth-child(3),
+  table td:nth-child(3) {
+    display: none;
+  }
+}
