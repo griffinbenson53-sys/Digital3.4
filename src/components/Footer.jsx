@@ -123,6 +123,9 @@ const footerMobileStyles = `
 export default function Footer() {
   const year = new Date().getFullYear()
   const [siteSettings, setSiteSettings] = useState(null)
+  const [email, setEmail] = useState('')
+  const [subscribeStatus, setSubscribeStatus] = useState('') // '', 'loading', 'success', 'error'
+  const [subscribeMessage, setSubscribeMessage] = useState('')
 
   useEffect(() => {
     loadSiteSettings()
@@ -134,6 +137,48 @@ export default function Footer() {
       .select('*')
       .single()
     if (data) setSiteSettings(data)
+  }
+
+  async function handleSubscribe(e) {
+    e.preventDefault()
+    
+    if (!email || !email.includes('@')) {
+      setSubscribeStatus('error')
+      setSubscribeMessage('Please enter a valid email address')
+      return
+    }
+
+    setSubscribeStatus('loading')
+    setSubscribeMessage('')
+
+    try {
+      const { error } = await supabase
+        .from('newsletter_subscribers')
+        .insert([{ email: email.toLowerCase().trim() }])
+
+      if (error) {
+        if (error.code === '23505') { // Unique constraint violation
+          setSubscribeStatus('error')
+          setSubscribeMessage('This email is already subscribed')
+        } else {
+          throw error
+        }
+      } else {
+        setSubscribeStatus('success')
+        setSubscribeMessage('Successfully subscribed!')
+        setEmail('')
+        
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+          setSubscribeStatus('')
+          setSubscribeMessage('')
+        }, 5000)
+      }
+    } catch (error) {
+      console.error('Newsletter subscription error:', error)
+      setSubscribeStatus('error')
+      setSubscribeMessage('Something went wrong. Please try again.')
+    }
   }
 
   const socialLinks = [
@@ -210,16 +255,39 @@ export default function Footer() {
           <div>
             <p style={styles.colTitle}>Stay in the Loop</p>
             <p style={styles.newsletterSub}>Get insights on automation and AI for business.</p>
-            <form style={styles.emailForm} className="footer-email-form" onSubmit={e => e.preventDefault()}>
+            <form style={styles.emailForm} className="footer-email-form" onSubmit={handleSubscribe}>
               <input
                 type="email"
                 placeholder="Your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 style={styles.emailInput}
                 className="footer-email-input"
                 aria-label="Email address"
+                disabled={subscribeStatus === 'loading'}
               />
-              <button type="submit" style={styles.emailBtn} className="footer-email-btn" aria-label="Subscribe">Subscribe</button>
+              <button 
+                type="submit" 
+                style={{
+                  ...styles.emailBtn,
+                  opacity: subscribeStatus === 'loading' ? 0.6 : 1,
+                  cursor: subscribeStatus === 'loading' ? 'not-allowed' : 'pointer'
+                }} 
+                className="footer-email-btn" 
+                aria-label="Subscribe"
+                disabled={subscribeStatus === 'loading'}
+              >
+                {subscribeStatus === 'loading' ? 'Subscribing...' : 'Subscribe'}
+              </button>
             </form>
+            {subscribeMessage && (
+              <p style={{
+                ...styles.subscribeMessage,
+                color: subscribeStatus === 'success' ? '#00c853' : '#ff5252',
+              }}>
+                {subscribeMessage}
+              </p>
+            )}
           </div>
         </div>
 
@@ -391,5 +459,11 @@ const styles = {
     transition: 'all 0.2s',
     cursor: 'pointer',
     padding: '8px',
+  },
+  subscribeMessage: {
+    fontSize: '12px',
+    marginTop: '8px',
+    fontWeight: '500',
+    letterSpacing: '0.02em',
   },
 }
