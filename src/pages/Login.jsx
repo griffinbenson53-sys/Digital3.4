@@ -24,10 +24,36 @@ function LoginForm({ onSwitch, onForgot }) {
     e.preventDefault()
     setError('')
     setLoading(true)
-    const { error: err } = await supabase.auth.signInWithPassword({ email, password })
-    setLoading(false)
-    if (err) return setError(err.message)
-    navigate('/dashboard')
+    
+    try {
+      const { data, error: err } = await supabase.auth.signInWithPassword({ email, password })
+      
+      if (err) {
+        setError(err.message)
+        setLoading(false)
+        return
+      }
+
+      // Check if user is an admin
+      const { data: adminData } = await supabase
+        .from('admin_users')
+        .select('id')
+        .eq('user_id', data.user.id)
+        .single()
+
+      // If admin, redirect to admin dashboard
+      if (adminData) {
+        navigate('/admin')
+      } else {
+        // Otherwise, redirect to client dashboard
+        navigate('/dashboard')
+      }
+    } catch (error) {
+      console.error('Login error:', error)
+      setError('An error occurred during login')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
