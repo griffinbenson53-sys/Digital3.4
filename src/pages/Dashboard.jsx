@@ -495,6 +495,7 @@ export default function Dashboard() {
                     onChange={(e) => setCustomServiceName(e.target.value)}
                     placeholder="Describe your custom service..."
                     style={styles.customInput}
+                    className="dashboard-custom-input"
                   />
                 )}
                 
@@ -1125,6 +1126,8 @@ const styles = {
     border: '1px solid #e0e0e0',
     background: '#fff',
     color: '#000',
+    outline: 'none',
+    minWidth: 0,
   },
   cartSection: {
     marginBottom: '32px',
