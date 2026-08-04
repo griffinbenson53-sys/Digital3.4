@@ -607,18 +607,29 @@ section {
   div[style*="selectorRow"] {
     flex-direction: column !important;
     gap: 12px !important;
+    align-items: stretch !important;
   }
   
   div[style*="selectorRow"] > * {
     width: 100% !important;
+    order: 0 !important;
   }
   
-  /* Custom service input full width and better styling */
+  div[style*="selectorRow"] select {
+    order: 1 !important;
+  }
+  
+  /* Custom service input appears below select */
   .dashboard-custom-input {
     width: 100% !important;
     font-size: 16px !important;
     padding: 14px 16px !important;
     box-sizing: border-box !important;
+    order: 2 !important;
+  }
+  
+  div[style*="selectorRow"] button {
+    order: 3 !important;
   }
   
   /* Cart item stack on mobile */
