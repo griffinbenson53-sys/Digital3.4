@@ -95,7 +95,49 @@ export default function Dashboard() {
     loadServices()
     loadOrders()
     loadProjects()
-  }, [loadServices, loadOrders, loadProjects])
+    
+    // Subscribe to real-time updates for services
+    const servicesSubscription = supabase
+      .channel('services-changes')
+      .on('postgres_changes',
+        { event: '*', schema: 'public', table: 'services' },
+        () => {
+          loadServices()
+        }
+      )
+      .subscribe()
+    
+    // Subscribe to orders and projects updates if user exists
+    let ordersSubscription, projectsSubscription
+    if (user) {
+      ordersSubscription = supabase
+        .channel('orders-changes')
+        .on('postgres_changes',
+          { event: '*', schema: 'public', table: 'orders', filter: `user_id=eq.${user.id}` },
+          () => {
+            loadOrders()
+          }
+        )
+        .subscribe()
+      
+      projectsSubscription = supabase
+        .channel('projects-changes')
+        .on('postgres_changes',
+          { event: '*', schema: 'public', table: 'projects', filter: `user_id=eq.${user.id}` },
+          () => {
+            loadProjects()
+          }
+        )
+        .subscribe()
+    }
+    
+    // Cleanup subscriptions
+    return () => {
+      servicesSubscription.unsubscribe()
+      if (ordersSubscription) ordersSubscription.unsubscribe()
+      if (projectsSubscription) projectsSubscription.unsubscribe()
+    }
+  }, [loadServices, loadOrders, loadProjects, user])
 
   async function handleSignOut() {
     await supabase.auth.signOut()

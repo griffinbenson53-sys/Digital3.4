@@ -220,24 +220,6 @@ export default function Navbar() {
             <button className="btn-outline" style={{ padding: '8px 18px', fontSize: '11px' }} onClick={() => navigate('/login')}>
               Client Login
             </button>
-            <button 
-              style={{ 
-                padding: '8px 18px', 
-                fontSize: '11px',
-                background: '#000',
-                color: '#fff',
-                border: '1px solid #000',
-                fontWeight: '600',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                transition: 'all 0.15s'
-              }} 
-              onClick={() => navigate('/admin/login')}
-            >
-              Admin
-            </button>
           </div>
         )}
 
@@ -326,24 +308,6 @@ export default function Navbar() {
 
           <button className="btn-outline" style={{ width: '100%', marginTop: '8px' }} onClick={() => { setMenuOpen(false); navigate('/login') }}>
             Client Login
-          </button>
-          <button 
-            style={{ 
-              width: '100%', 
-              marginTop: '8px',
-              padding: '12px 24px',
-              background: '#000',
-              color: '#fff',
-              border: '1px solid #000',
-              fontWeight: '600',
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-            }} 
-            onClick={() => { setMenuOpen(false); navigate('/admin/login') }}
-          >
-            Admin Login
           </button>
         </div>
       )}

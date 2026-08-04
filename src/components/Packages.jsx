@@ -12,6 +12,22 @@ export default function Packages() {
 
   useEffect(() => {
     loadPackages()
+    
+    // Subscribe to real-time updates
+    const subscription = supabase
+      .channel('packages-changes')
+      .on('postgres_changes', 
+        { event: '*', schema: 'public', table: 'packages' },
+        () => {
+          loadPackages() // Reload when packages table changes
+        }
+      )
+      .subscribe()
+    
+    // Cleanup subscription on unmount
+    return () => {
+      subscription.unsubscribe()
+    }
   }, [])
 
   async function loadPackages() {

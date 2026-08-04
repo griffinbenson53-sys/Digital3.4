@@ -129,6 +129,22 @@ export default function Footer() {
 
   useEffect(() => {
     loadSiteSettings()
+    
+    // Subscribe to real-time updates for site settings
+    const subscription = supabase
+      .channel('site-settings-changes')
+      .on('postgres_changes',
+        { event: '*', schema: 'public', table: 'site_settings' },
+        () => {
+          loadSiteSettings() // Reload when site settings change
+        }
+      )
+      .subscribe()
+    
+    // Cleanup subscription
+    return () => {
+      subscription.unsubscribe()
+    }
   }, [])
 
   async function loadSiteSettings() {
