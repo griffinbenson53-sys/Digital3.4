@@ -473,11 +473,12 @@ export default function Dashboard() {
 
             {/* Service Selector */}
             <div style={styles.serviceSelector}>
-              <div style={styles.selectorRow}>
+              <div style={styles.selectorRow} className="dashboard-selector-row">
                 <select 
                   value={selectedService} 
                   onChange={(e) => setSelectedService(e.target.value)}
                   style={styles.serviceDropdown}
+                  className="dashboard-service-select"
                 >
                   <option value="">-- Select a Service --</option>
                   {services.map(service => (
@@ -500,7 +501,7 @@ export default function Dashboard() {
                 )}
                 
                 <button 
-                  className="btn-primary"
+                  className="btn-primary dashboard-add-btn"
                   onClick={handleAddService}
                   disabled={!selectedService || (selectedService === 'other' && !customServiceName.trim())}
                 >

@@ -604,19 +604,20 @@ section {
   }
   
   /* Service selector stack vertically */
-  div[style*="selectorRow"] {
+  .dashboard-selector-row {
     flex-direction: column !important;
     gap: 12px !important;
     align-items: stretch !important;
   }
   
-  div[style*="selectorRow"] > * {
+  .dashboard-selector-row > * {
     width: 100% !important;
-    order: 0 !important;
   }
   
-  div[style*="selectorRow"] select {
-    order: 1 !important;
+  .dashboard-service-select {
+    width: 100% !important;
+    font-size: 16px !important;
+    padding: 14px 16px !important;
   }
   
   /* Custom service input appears below select */
@@ -625,11 +626,11 @@ section {
     font-size: 16px !important;
     padding: 14px 16px !important;
     box-sizing: border-box !important;
-    order: 2 !important;
+    margin: 0 !important;
   }
   
-  div[style*="selectorRow"] button {
-    order: 3 !important;
+  .dashboard-add-btn {
+    width: 100% !important;
   }
   
   /* Cart item stack on mobile */
