@@ -8,7 +8,7 @@ const servicesMenu = [
     items: [
       { label: 'UI/UX Design', href: '#services' },
       { label: 'Websites & Web Apps', href: '#services' },
-      { label: 'Web & Cloud Hosting', href: '#services' },
+      { label: 'Web Hosting', href: '#services' },
     ],
   },
   {
@@ -184,11 +184,10 @@ export default function Navbar() {
                     <a
                       key={pkg.label}
                       href={pkg.href}
-                      style={dd.pkgItem}
+                      style={dd.pkgItemNoSub}
                       onClick={close}
                     >
                       <span style={dd.pkgLabel}>{pkg.label}</span>
-                      <span style={dd.pkgSub}>{pkg.sub}</span>
                     </a>
                   ))}
                 </div>
@@ -220,9 +219,6 @@ export default function Navbar() {
           <div style={styles.actions}>
             <button className="btn-outline" style={{ padding: '8px 18px', fontSize: '11px' }} onClick={() => navigate('/login')}>
               Client Login
-            </button>
-            <button className="btn-primary" style={{ padding: '8px 18px', fontSize: '11px' }} onClick={() => scrollTo('contact')}>
-              Get Started
             </button>
             <button 
               style={{ 
@@ -295,8 +291,7 @@ export default function Navbar() {
               <div style={styles.mobileSubList}>
                 {packagesMenu.map(pkg => (
                   <a key={pkg.label} href={pkg.href} style={styles.mobileSubItem} onClick={() => scrollTo('packages')}>
-                    <span>{pkg.label}</span>
-                    <span style={{ fontSize: '11px', color: '#a0a0a0', display: 'block' }}>{pkg.sub}</span>
+                    {pkg.label}
                   </a>
                 ))}
               </div>
@@ -331,9 +326,6 @@ export default function Navbar() {
 
           <button className="btn-outline" style={{ width: '100%', marginTop: '8px' }} onClick={() => { setMenuOpen(false); navigate('/login') }}>
             Client Login
-          </button>
-          <button className="btn-primary" style={{ width: '100%', marginTop: '8px' }} onClick={() => scrollTo('contact')}>
-            Get Started
           </button>
           <button 
             style={{ 
@@ -413,6 +405,15 @@ const dd = {
     padding: '16px 20px',
     borderBottom: '1px solid #f0f0f0',
     transition: 'background 0.15s',
+  },
+  pkgItemNoSub: {
+    display: 'block',
+    padding: '14px 20px',
+    borderBottom: '1px solid #f0f0f0',
+    transition: 'background 0.15s, color 0.15s',
+    fontSize: '13px',
+    fontWeight: '500',
+    color: '#000',
   },
   pkgLabel: {
     display: 'block',

@@ -25,7 +25,7 @@ const services = [
     name: 'Websites & Web Apps',
     tagline: 'Turn visitors into paying customers.',
     description:
-      'High-converting, lightning-fast websites and custom web applications built to look stunning on every device. We design with purpose — every element drives action.',
+      'High-converting, lightning-fast websites and custom web applications built to look stunning on every device. We design with purpose and every element drives action.',
     features: ['Mobile-first design', 'SEO optimized', 'CMS integration', 'Custom animations', 'Analytics setup', 'API development', 'Database management'],
     tech: 'Next.js · React · Webflow · WordPress',
     badge: 'Popular',
@@ -34,7 +34,7 @@ const services = [
     id: 11,
     category: 'HOSTING',
     icon: Globe,
-    name: 'Web & Cloud Hosting',
+    name: 'Web Hosting',
     tagline: 'Fast, secure, and always online.',
     description:
       'Enterprise-grade hosting solutions for your websites and applications. From shared hosting to dedicated cloud servers — we handle the infrastructure so you can focus on your business.',
@@ -61,7 +61,7 @@ const services = [
     name: 'AI Customer Service Bot',
     tagline: '24/7 support trained on your business.',
     description:
-      'A custom AI chatbot that answers complex questions, qualifies leads, books appointments, and provides instant support — all trained entirely on your own knowledge base.',
+      'A custom AI chatbot that answers complex questions, qualifies leads, books appointments, and provides instant support all trained entirely on your own knowledge base.',
     features: ['Custom knowledge base', 'Lead qualification', 'Appointment booking', 'Handoff to human', 'Multi-platform deploy'],
     tech: 'Custom GPTs · Voiceflow · Botpress · Zapier AI',
     badge: 'Popular',
@@ -85,7 +85,7 @@ const services = [
     name: 'Custom Learning Management System',
     tagline: 'Turn your expertise into scalable revenue.',
     description:
-      'A branded learning platform where you can sell courses, train employees, and track progress. Video lessons, quizzes, certificates, and drip content — all under your brand.',
+      'A branded learning platform where you can sell courses, train employees, and track progress. Video lessons, quizzes, certificates, and drip content all under your brand.',
     features: ['Video hosting', 'Quizzes & assessments', 'Progress tracking', 'Auto certificates', 'Paychangu payments'],
     tech: 'Supabase · React · Paychangu · Custom video player',
     badge: null,
@@ -109,7 +109,7 @@ const services = [
     name: 'Workflow & Process Automation',
     tagline: 'Connect your tools. Kill the busywork.',
     description:
-      'We map your existing processes and automate the repetitive parts. When one app does something, it triggers a chain of events across your entire stack — zero manual effort.',
+      'We map your existing processes and automate the repetitive parts. When one app does something, it triggers a chain of events across your entire stack with zero manual effort.',
     features: ['Multi-app connections', 'Error handling', 'Custom logic', 'Monitoring dashboard', 'Documentation'],
     tech: 'Make.com · Zapier · n8n · Custom webhooks',
     badge: null,
@@ -121,7 +121,7 @@ const services = [
     name: 'Custom AI Agent',
     tagline: 'A digital employee that never stops.',
     description:
-      'A purpose-built AI agent that handles a specific, complex job end to end. From processing invoices to generating weekly reports — it runs the task while you focus on strategy.',
+      'A purpose-built AI agent that handles a specific, complex job end to end. From processing invoices to generating weekly reports. It runs the task while you focus on strategy.',
     features: ['Multi-step reasoning', 'Tool use & function calling', 'Scheduled runs', 'Human approval gates', 'Audit logs'],
     tech: 'GPT-4o · LangChain · CrewAI · Custom pipelines',
     badge: 'New',

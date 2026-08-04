@@ -393,16 +393,6 @@ export default function Dashboard() {
                     </div>
                   )}
                   <div>
-                    <p style={{
-                      fontSize: '10px',
-                      fontWeight: '700',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: pkg.highlight ? '#808080' : '#808080',
-                      marginBottom: '8px',
-                    }}>
-                      {pkg.tag}
-                    </p>
                     <h3 style={{
                       ...styles.serviceName,
                       color: pkg.highlight ? '#fff' : '#000'

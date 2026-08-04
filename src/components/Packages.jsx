@@ -8,6 +8,7 @@ export default function Packages() {
   const navigate = useNavigate()
   const [packages, setPackages] = useState([])
   const [loading, setLoading] = useState(true)
+  const USD_TO_MWK = 1730 // Exchange rate: 1 USD = 1730 MWK
 
   useEffect(() => {
     loadPackages()
@@ -73,17 +74,17 @@ export default function Packages() {
                 {pkg.promotional_price && (
                   <div style={styles.priceContainer}>
                     <p style={{ ...styles.originalPrice, ...(pkg.is_highlighted ? { color: '#808080' } : {}) }}>
-                      MK {Number(pkg.price).toLocaleString()}
+                      ${(Number(pkg.price) / USD_TO_MWK).toFixed(0)} USD / MK {Number(pkg.price).toLocaleString()}
                     </p>
                     <p style={{ ...styles.price, ...(pkg.is_highlighted ? styles.priceDark : {}) }}>
-                      MK {Number(pkg.promotional_price).toLocaleString()}
+                      ${(Number(pkg.promotional_price) / USD_TO_MWK).toFixed(0)} USD / MK {Number(pkg.promotional_price).toLocaleString()}
                     </p>
-                    <span style={styles.saveLabel}>SAVE MK {(Number(pkg.price) - Number(pkg.promotional_price)).toLocaleString()}</span>
+                    <span style={styles.saveLabel}>SAVE ${((Number(pkg.price) - Number(pkg.promotional_price)) / USD_TO_MWK).toFixed(0)} USD</span>
                   </div>
                 )}
                 {!pkg.promotional_price && (
                   <p style={{ ...styles.price, ...(pkg.is_highlighted ? styles.priceDark : {}) }}>
-                    MK {Number(pkg.price).toLocaleString()}
+                    ${(Number(pkg.price) / USD_TO_MWK).toFixed(0)} USD / MK {Number(pkg.price).toLocaleString()}
                   </p>
                 )}
                 <p style={{ ...styles.cardDesc, ...(pkg.is_highlighted ? styles.cardDescDark : {}) }}>
@@ -166,16 +167,18 @@ const styles = {
     gap: '4px',
   },
   originalPrice: {
-    fontSize: '16px',
+    fontSize: '15px',
     fontWeight: '600',
     color: '#808080',
     textDecoration: 'line-through',
+    lineHeight: '1.3',
   },
   price: {
-    fontSize: '28px',
+    fontSize: '24px',
     fontWeight: '900',
     color: '#000',
     marginBottom: '4px',
+    lineHeight: '1.3',
   },
   priceDark: {
     color: '#fff',

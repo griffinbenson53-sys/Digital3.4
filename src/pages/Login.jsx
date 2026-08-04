@@ -32,7 +32,7 @@ function LoginForm({ onSwitch, onForgot }) {
 
   return (
     <>
-      <h1 style={s.title}>Welcome back</h1>
+      <h1 style={s.title} className="login-title">Welcome back</h1>
       <p style={s.sub}>Sign in to access your dashboard.</p>
 
       {error && <div style={s.errorBox}>{error}</div>}
@@ -40,7 +40,7 @@ function LoginForm({ onSwitch, onForgot }) {
       <form onSubmit={handleSubmit} style={s.form}>
         <div style={s.field}>
           <label style={s.label} htmlFor="login-email">Email</label>
-          <input id="login-email" type="email" required value={email}
+          <input className="login-input" id="login-email" type="email" required value={email}
             onChange={e => setEmail(e.target.value)} placeholder="your@email.com" style={s.input} />
         </div>
         <div style={s.field}>
@@ -49,10 +49,10 @@ function LoginForm({ onSwitch, onForgot }) {
             <button type="button" style={s.textBtn} onClick={onForgot}>Forgot password?</button>
           </div>
           <div style={s.pwWrap}>
-            <input id="login-pw" type={showPw ? 'text' : 'password'} required value={password}
-              onChange={e => setPassword(e.target.value)} placeholder="••••••••" style={{ ...s.input, paddingRight: '48px' }} />
-            <button type="button" style={s.eyeBtn} onClick={() => setShowPw(v => !v)} aria-label="Toggle password">
-              {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+            <input className="login-input login-input-with-icon" id="login-pw" type={showPw ? 'text' : 'password'} required value={password}
+              onChange={e => setPassword(e.target.value)} placeholder="••••••••" style={{ ...s.input, paddingRight: '52px' }} />
+            <button type="button" className="login-eye-btn" style={s.eyeBtn} onClick={() => setShowPw(v => !v)} aria-label="Toggle password">
+              {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
         </div>
@@ -107,7 +107,7 @@ function SignupForm({ onSwitch, onSignedUp }) {
 
   return (
     <>
-      <h1 style={s.title}>Create account</h1>
+      <h1 style={s.title} className="login-title">Create account</h1>
       <p style={s.sub}>Get access to your client dashboard.</p>
 
       {error && <div style={s.errorBox}>{error}</div>}
@@ -115,29 +115,29 @@ function SignupForm({ onSwitch, onSignedUp }) {
       <form onSubmit={handleSubmit} style={s.form}>
         <div style={s.field}>
           <label style={s.label} htmlFor="signup-name">Full Name</label>
-          <input id="signup-name" type="text" required value={form.name}
+          <input className="login-input" id="signup-name" type="text" required value={form.name}
             onChange={set('name')} placeholder="John Smith" style={s.input} />
         </div>
         <div style={s.field}>
           <label style={s.label} htmlFor="signup-email">Email</label>
-          <input id="signup-email" type="email" required value={form.email}
+          <input className="login-input" id="signup-email" type="email" required value={form.email}
             onChange={set('email')} placeholder="your@email.com" style={s.input} />
         </div>
         <div style={s.field}>
           <label style={s.label} htmlFor="signup-pw">Password</label>
           <div style={s.pwWrap}>
-            <input id="signup-pw" type={showPw ? 'text' : 'password'} required value={form.password}
+            <input className="login-input login-input-with-icon" id="signup-pw" type={showPw ? 'text' : 'password'} required value={form.password}
               onChange={set('password')} placeholder="Min. 6 characters"
-              style={{ ...s.input, paddingRight: '48px' }} />
-            <button type="button" style={s.eyeBtn} onClick={() => setShowPw(v => !v)} aria-label="Toggle password">
-              {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+              style={{ ...s.input, paddingRight: '52px' }} />
+            <button type="button" className="login-eye-btn" style={s.eyeBtn} onClick={() => setShowPw(v => !v)} aria-label="Toggle password">
+              {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
         </div>
         <div style={s.field}>
           <label style={s.label} htmlFor="signup-confirm">Confirm Password</label>
-          <input id="signup-confirm" type={showPw ? 'text' : 'password'} required value={form.confirm}
-            onChange={set('confirm')} placeholder="Repeat password" style={s.input} />
+          <input className="login-input login-input-with-icon" id="signup-confirm" type={showPw ? 'text' : 'password'} required value={form.confirm}
+            onChange={set('confirm')} placeholder="Repeat password" style={{ ...s.input, paddingRight: '52px' }} />
         </div>
         <button type="submit" className="btn-primary"
           style={{ width: '100%', marginTop: '8px', opacity: loading ? 0.6 : 1 }} disabled={loading}>
@@ -195,7 +195,7 @@ function ForgotForm({ onBack }) {
       <form onSubmit={handleSubmit} style={s.form}>
         <div style={s.field}>
           <label style={s.label} htmlFor="forgot-email">Email</label>
-          <input id="forgot-email" type="email" required value={email}
+          <input className="login-input" id="forgot-email" type="email" required value={email}
             onChange={e => setEmail(e.target.value)} placeholder="your@email.com" style={s.input} />
         </div>
         <button type="submit" className="btn-primary"
@@ -222,31 +222,34 @@ export default function Login() {
   }
 
   return (
-    <div style={s.page}>
-      <div style={s.card}>
-        <Logo />
+    <>
+      <style>{mobileStyles}</style>
+      <div style={s.page}>
+        <div style={s.card} className="login-card">
+          <Logo />
 
-        {/* Tabs */}
-        {view !== 'forgot' && (
-          <div style={s.tabs}>
-            <button style={{ ...s.tab, ...(view === 'login' ? s.tabActive : {}) }} onClick={() => setView('login')}>
-              Sign In
-            </button>
-            <button style={{ ...s.tab, ...(view === 'signup' ? s.tabActive : {}) }} onClick={() => setView('signup')}>
-              Sign Up
-            </button>
-          </div>
-        )}
+          {/* Tabs */}
+          {view !== 'forgot' && (
+            <div style={s.tabs}>
+              <button className="login-tab" style={{ ...s.tab, ...(view === 'login' ? s.tabActive : {}) }} onClick={() => setView('login')}>
+                Sign In
+              </button>
+              <button className="login-tab" style={{ ...s.tab, ...(view === 'signup' ? s.tabActive : {}) }} onClick={() => setView('signup')}>
+                Sign Up
+              </button>
+            </div>
+          )}
 
-        {view === 'login' && <LoginForm onSwitch={() => setView('signup')} onForgot={() => setView('forgot')} />}
-        {view === 'signup' && <SignupForm onSwitch={() => setView('login')} onSignedUp={setNewUser} />}
-        {view === 'forgot' && <ForgotForm onBack={() => setView('login')} />}
+          {view === 'login' && <LoginForm onSwitch={() => setView('signup')} onForgot={() => setView('forgot')} />}
+          {view === 'signup' && <SignupForm onSwitch={() => setView('login')} onSignedUp={setNewUser} />}
+          {view === 'forgot' && <ForgotForm onBack={() => setView('login')} />}
 
-        <p style={{ textAlign: 'center', marginTop: '32px' }}>
-          <Link to="/" style={{ color: '#b0b0b0', fontSize: '12px', letterSpacing: '0.04em' }}>← Back to site</Link>
-        </p>
+          <p style={{ textAlign: 'center', marginTop: '32px' }}>
+            <Link to="/" style={{ color: '#b0b0b0', fontSize: '12px', letterSpacing: '0.04em' }}>← Back to site</Link>
+          </p>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 
@@ -257,11 +260,11 @@ const s = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '24px',
+    padding: '16px',
   },
   card: {
     background: '#fff',
-    padding: '48px 48px 40px',
+    padding: '32px 24px',
     width: '100%',
     maxWidth: '460px',
   },
@@ -365,10 +368,12 @@ const s = {
     fontFamily: 'inherit',
     transition: 'border-color 0.15s',
   },
-  pwWrap: { position: 'relative' },
+  pwWrap: { 
+    position: 'relative',
+  },
   eyeBtn: {
     position: 'absolute',
-    right: '14px',
+    right: '12px',
     top: '50%',
     transform: 'translateY(-50%)',
     background: 'none',
@@ -377,7 +382,11 @@ const s = {
     color: '#a0a0a0',
     display: 'flex',
     alignItems: 'center',
-    padding: '0',
+    justifyContent: 'center',
+    padding: '8px',
+    minWidth: '40px',
+    minHeight: '40px',
+    WebkitTapHighlightColor: 'transparent',
   },
   textBtn: {
     background: 'none',
@@ -424,3 +433,36 @@ const s = {
     lineHeight: '1.7',
   },
 }
+
+// Media query styles for mobile
+const mobileStyles = `
+  @media (max-width: 480px) {
+    .login-card {
+      padding: 24px 20px !important;
+    }
+    
+    .login-title {
+      font-size: 22px !important;
+    }
+    
+    .login-input {
+      padding: 12px 14px !important;
+      font-size: 16px !important;
+    }
+    
+    .login-input-with-icon {
+      padding-right: 50px !important;
+    }
+    
+    .login-eye-btn {
+      right: 8px !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+    }
+    
+    .login-tab {
+      font-size: 12px !important;
+      padding: 10px 8px !important;
+    }
+  }
+`

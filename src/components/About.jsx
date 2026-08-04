@@ -1,8 +1,8 @@
 import ScrollReveal from './ScrollReveal'
 
 const stats = [
-  { value: '24/7', label: 'AI-Powered Ops' },
-  { value: '100%', label: 'Custom Solutions' },
+  { value: '100%', label: 'Client Satisfaction' },
+  { value: '24/7', label: 'Support Available' },
 ]
 
 export default function About() {
@@ -12,22 +12,25 @@ export default function About() {
         {/* Two-col layout */}
         <div style={styles.grid}>
           <div style={styles.left}>
-            <span style={styles.eyebrow}>Who We Are</span>
+            <span style={styles.eyebrow}>About Us</span>
             <h2 style={styles.title}>
-              We Don't Sell Software.<br />We Build Your Business Infrastructure.
+              Building Digital Solutions That Drive Real Business Growth
             </h2>
             <p style={styles.body}>
-              Digital 3.4 Technologies is a Business Systems & Automation Agency. We design and deploy the digital backbone that powers how your company operates — from the website clients see, to the workflows your team runs on, to the AI layer that connects it all.
+              Digital 3.4 Technologies is a full-service digital agency specializing in web development, business systems, and AI automation. We transform how businesses operate by creating custom digital solutions that streamline processes, enhance customer experiences, and unlock new revenue opportunities.
             </p>
             <p style={styles.body}>
-              We don't believe in forcing businesses into off-the-shelf boxes. Every system we build is tailored to your exact process, your team, and your growth goals.
+              From sleek websites and powerful web applications to intelligent automation systems and custom business tools — we build technology that adapts to your business, not the other way around. Our team combines technical expertise with business strategy to deliver solutions that actually move the needle.
+            </p>
+            <p style={styles.body}>
+              Whether you're a startup looking to establish your digital presence or an established business ready to scale through automation, we're here to turn your vision into reality.
             </p>
             <button
               className="btn-primary"
               style={{ marginTop: '32px' }}
               onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
             >
-              Work With Us
+              Start Your Project
             </button>
           </div>
 
@@ -46,8 +49,9 @@ export default function About() {
             {/* Dark accent block */}
             <div style={styles.accentBlock}>
               <p style={styles.accentQuote}>
-                "From Features to Outcomes — we lead with the business problem, not the technology."
+                "We don't just build websites and apps — we create digital ecosystems that help businesses thrive in the modern marketplace."
               </p>
+              <p style={styles.accentAuthor}>— Digital 3.4 Technologies Team</p>
             </div>
           </div>
         </div>
@@ -120,12 +124,21 @@ const styles = {
   accentBlock: {
     background: '#000',
     padding: '36px 32px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px',
   },
   accentQuote: {
     fontSize: '16px',
     fontWeight: '300',
-    color: '#a0a0a0',
+    color: '#fff',
     lineHeight: '1.7',
     fontStyle: 'italic',
+  },
+  accentAuthor: {
+    fontSize: '12px',
+    fontWeight: '500',
+    color: '#808080',
+    letterSpacing: '0.06em',
   },
 }

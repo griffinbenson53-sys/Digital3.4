@@ -36,6 +36,90 @@ const navLinks = [
   { label: 'Client Login', href: '/login', isRoute: true },
 ]
 
+const footerMobileStyles = `
+  @media (max-width: 768px) {
+    .footer-component {
+      padding: 40px 0 0 !important;
+    }
+    
+    .footer-top {
+      gap: 32px !important;
+      padding-bottom: 32px !important;
+    }
+    
+    .footer-logo-col {
+      max-width: 100% !important;
+      grid-column: 1 / -1 !important;
+      margin-bottom: 8px;
+    }
+    
+    .footer-component .container > div:first-child {
+      grid-template-columns: 1fr !important;
+    }
+    
+    .footer-social {
+      width: 100%;
+      justify-content: center !important;
+      order: 2 !important;
+      margin: 8px 0;
+      gap: 20px !important;
+    }
+    
+    .footer-social a {
+      border: none !important;
+      padding: 8px !important;
+      min-width: auto !important;
+      min-height: auto !important;
+      border-radius: 0 !important;
+      color: #fff !important;
+    }
+    
+    .footer-copyright,
+    .footer-menu {
+      width: 100%;
+      text-align: center !important;
+      font-size: 11px !important;
+    }
+    
+    .footer-menu {
+      order: 3 !important;
+      margin-top: 8px;
+    }
+    
+    .footer-email-form {
+      flex-direction: column !important;
+    }
+    
+    .footer-email-input {
+      width: 100% !important;
+      padding: 14px 16px !important;
+      font-size: 16px !important;
+      border-bottom: 1px solid #333 !important;
+    }
+    
+    .footer-email-btn {
+      width: 100% !important;
+      padding: 14px !important;
+      font-size: 16px !important;
+      letter-spacing: 0.1em !important;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .footer-component {
+      padding: 32px 0 0 !important;
+    }
+    
+    .footer-top {
+      gap: 28px !important;
+    }
+    
+    .footer-social {
+      gap: 24px !important;
+    }
+  }
+`
+
 export default function Footer() {
   const year = new Date().getFullYear()
   const [siteSettings, setSiteSettings] = useState(null)
@@ -60,19 +144,21 @@ export default function Footer() {
   ].filter(link => link.url)
 
   return (
-    <footer style={styles.footer}>
-      <div className="container">
-        <div style={styles.top}>
-          {/* Logo col */}
-          <div style={styles.logoCol}>
-            <p style={styles.logo}>
-              <span style={styles.logoTop}>DIGITAL <span style={styles.logoAccent}>3.4</span></span>
-              <span style={styles.logoBottom}>TECHNOLOGIES</span>
-            </p>
-            <p style={styles.tagline}>
-              We build the automated systems and intelligent software that run your business, so you can focus on growth, not operations.
-            </p>
-          </div>
+    <>
+      <style>{footerMobileStyles}</style>
+      <footer style={styles.footer} className="footer-component">
+        <div className="container">
+          <div style={styles.top} className="footer-top">
+            {/* Logo col */}
+            <div style={styles.logoCol} className="footer-logo-col">
+              <p style={styles.logo}>
+                <span style={styles.logoTop}>DIGITAL <span style={styles.logoAccent}>3.4</span></span>
+                <span style={styles.logoBottom}>TECHNOLOGIES</span>
+              </p>
+              <p style={styles.tagline}>
+                We build the automated systems and intelligent software that run your business, so you can focus on growth, not operations.
+              </p>
+            </div>
 
           {/* Links col */}
           <div>
@@ -124,26 +210,27 @@ export default function Footer() {
           <div>
             <p style={styles.colTitle}>Stay in the Loop</p>
             <p style={styles.newsletterSub}>Get insights on automation and AI for business.</p>
-            <form style={styles.emailForm} onSubmit={e => e.preventDefault()}>
+            <form style={styles.emailForm} className="footer-email-form" onSubmit={e => e.preventDefault()}>
               <input
                 type="email"
                 placeholder="Your email"
                 style={styles.emailInput}
+                className="footer-email-input"
                 aria-label="Email address"
               />
-              <button type="submit" style={styles.emailBtn} aria-label="Subscribe">›</button>
+              <button type="submit" style={styles.emailBtn} className="footer-email-btn" aria-label="Subscribe">Subscribe</button>
             </form>
           </div>
         </div>
 
         <div style={styles.bottom}>
-          <p style={styles.copyright}>
+          <p style={styles.copyright} className="footer-copyright">
             © {year} Digital 3.4 Technologies. All rights reserved.
           </p>
           
           {/* Social Media Icons */}
           {socialLinks.length > 0 && (
-            <div style={styles.socialLinks}>
+            <div style={styles.socialLinks} className="footer-social">
               {socialLinks.map(({ icon: Icon, url, label }) => (
                 <a
                   key={label}
@@ -153,39 +240,43 @@ export default function Footer() {
                   style={styles.socialIcon}
                   aria-label={label}
                 >
-                  <Icon size={18} strokeWidth={1.5} />
+                  <Icon size={20} />
                 </a>
               ))}
             </div>
           )}
 
-          <p style={styles.copyright}>
+          <p style={styles.copyright} className="footer-menu">
             Menu&nbsp;|&nbsp;About Us&nbsp;|&nbsp;Services&nbsp;|&nbsp;Packages&nbsp;|&nbsp;Contact
           </p>
         </div>
       </div>
     </footer>
+    </>
   )
 }
 
 const styles = {
   footer: {
     background: '#000',
-    padding: '80px 0 0',
+    padding: '60px 0 0',
   },
   top: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: '48px',
-    paddingBottom: '64px',
+    gap: '40px',
+    paddingBottom: '48px',
     borderBottom: '1px solid #222',
   },
-  logoCol: { maxWidth: '280px' },
+  logoCol: { 
+    maxWidth: '280px',
+    gridColumn: '1 / -1',
+  },
   logo: {
     display: 'flex',
     flexDirection: 'column',
     lineHeight: '1.1',
-    marginBottom: '20px',
+    marginBottom: '16px',
   },
   logoTop: {
     fontSize: '14px',
@@ -210,9 +301,9 @@ const styles = {
     lineHeight: '1',
   },
   tagline: {
-    fontSize: '13px',
-    color: '#606060',
-    lineHeight: '1.8',
+    fontSize: '14px',
+    color: '#808080',
+    lineHeight: '1.7',
   },
   colTitle: {
     fontSize: '11px',
@@ -220,47 +311,56 @@ const styles = {
     letterSpacing: '0.14em',
     textTransform: 'uppercase',
     color: '#fff',
-    marginBottom: '20px',
+    marginBottom: '16px',
   },
   linkList: {
     listStyle: 'none',
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px',
+    gap: '10px',
   },
   link: {
-    fontSize: '13px',
-    color: '#606060',
+    fontSize: '14px',
+    color: '#808080',
     transition: 'color 0.2s',
+    display: 'inline-block',
+    padding: '4px 0',
   },
   newsletterSub: {
     fontSize: '13px',
-    color: '#606060',
-    marginBottom: '16px',
+    color: '#808080',
+    marginBottom: '12px',
     lineHeight: '1.6',
   },
   emailForm: {
     display: 'flex',
     border: '1px solid #333',
+    maxWidth: '100%',
   },
   emailInput: {
     flex: 1,
-    padding: '12px 14px',
+    padding: '14px 16px',
     background: 'transparent',
     border: 'none',
     color: '#fff',
-    fontSize: '13px',
+    fontSize: '14px',
     fontFamily: 'inherit',
     outline: 'none',
+    minWidth: 0,
   },
   emailBtn: {
-    padding: '12px 16px',
+    padding: '14px 20px',
     background: '#fff',
     color: '#000',
     border: 'none',
-    fontSize: '18px',
+    fontSize: '14px',
     cursor: 'pointer',
     fontWeight: '700',
+    flexShrink: 0,
+    minWidth: '56px',
+    fontFamily: 'inherit',
+    textTransform: 'uppercase',
+    letterSpacing: '0.06em',
   },
   bottom: {
     display: 'flex',
@@ -268,19 +368,20 @@ const styles = {
     alignItems: 'center',
     padding: '24px 0',
     flexWrap: 'wrap',
-    gap: '12px',
+    gap: '16px',
   },
   copyright: {
     fontSize: '12px',
     color: '#404040',
     letterSpacing: '0.04em',
+    lineHeight: '1.6',
   },
   socialLinks: {
     display: 'flex',
-    gap: '16px',
+    gap: '12px',
     alignItems: 'center',
-    justifyContent: 'flex-start',
-    order: 1,
+    justifyContent: 'center',
+    flexWrap: 'wrap',
   },
   socialIcon: {
     display: 'flex',

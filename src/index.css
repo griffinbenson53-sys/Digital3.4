@@ -25,14 +25,25 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--white);
   color: var(--black);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   width: 100%;
   position: relative;
+}
+
+/* Headings use Sora for bold, modern tech look */
+h1, h2, h3, h4, h5, h6,
+.hero-headline,
+.page-title,
+.section-title {
+  font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 a {
@@ -60,13 +71,35 @@ img {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 2px solid var(--black);
-  transition: background 0.2s, color 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.btn-primary:hover::before {
+  left: 0;
 }
 
 .btn-primary:hover {
-  background: var(--white);
   color: var(--black);
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
 }
 
 .btn-outline {
@@ -79,13 +112,35 @@ img {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 2px solid var(--black);
-  transition: background 0.2s, color 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--black);
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.btn-outline:hover::before {
+  left: 0;
 }
 
 .btn-outline:hover {
-  background: var(--black);
   color: var(--white);
+}
+
+.btn-outline span {
+  position: relative;
+  z-index: 1;
 }
 
 .btn-white {
@@ -98,13 +153,36 @@ img {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 2px solid var(--white);
-  transition: background 0.2s, color 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-white::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.btn-white:hover::before {
+  left: 0;
 }
 
 .btn-white:hover {
   background: transparent;
   color: var(--white);
+}
+
+.btn-white span {
+  position: relative;
+  z-index: 1;
 }
 
 .container {
@@ -352,16 +430,17 @@ section {
 
 .sr-card {
   opacity: 0;
-  transform: perspective(600px) rotateX(18deg) translateY(32px);
+  transform: perspective(1000px) rotateX(12deg) translateY(40px) scale(0.95);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
+  transform-origin: center bottom;
 }
 
 .sr-card.sr-visible {
   opacity: 1;
-  transform: perspective(600px) rotateX(0deg) translateY(0);
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
 }
 
 @keyframes cursorBlink {
@@ -935,5 +1014,368 @@ section {
   
   .services-search-wrap button {
     right: 14px !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   MODERN UI ENHANCEMENTS - Stylish Touches
+   ══════════════════════════════════════════════════════════════ */
+
+/* Smooth scroll with offset for fixed navbar */
+html {
+  scroll-padding-top: 90px;
+}
+
+/* Card hover lift effect */
+[style*="border: 1px solid"],
+[style*="border: '1px solid'"],
+div[class*="card"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle shadow on hover for service/package cards */
+section#services [style*="card"]:hover,
+section#packages [style*="card"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Input focus states with smooth transitions */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+textarea,
+select {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Link hover effects */
+a:not(.btn-primary):not(.btn-outline):not(.btn-white) {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:not(.btn-primary):not(.btn-outline):not(.btn-white):hover {
+  opacity: 0.7;
+}
+
+/* Nav dropdown smooth entrance */
+nav [style*="position: absolute"][style*="top"] {
+  animation: dropdownSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Service filter button active state enhancement */
+.services-filter-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.services-filter-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--white);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.services-filter-btn:hover::after {
+  width: 80%;
+  left: 10%;
+}
+
+/* Icon rotation on hover */
+[style*="iconWrap"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Badge pulse animation */
+span[style*="badge"],
+span[style*="position: absolute"][style*="top: 20px"] {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Stats number count-up effect simulation */
+p[style*="statValue"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Form label float effect */
+label {
+  transition: all 0.2s ease;
+}
+
+/* CTA section subtle gradient overlay */
+section[style*="background: #000"],
+div[style*="background: #000"][style*="padding"] {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+}
+
+/* Footer hover link effect */
+footer a[style*="link"] {
+  position: relative;
+  display: inline-block;
+}
+
+footer a[style*="link"]::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gray-500);
+  transition: width 0.3s ease;
+}
+
+footer a[style*="link"]:hover::after {
+  width: 100%;
+}
+
+/* Newsletter input glow on focus */
+footer input[type="email"]:focus {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Social icon scale on hover */
+a[href*="facebook"],
+a[href*="twitter"],
+a[href*="x.com"],
+a[href*="instagram"],
+a[href*="whatsapp"],
+a[href*="wa.me"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+}
+
+a[href*="facebook"]:hover,
+a[href*="twitter"]:hover,
+a[href*="x.com"]:hover,
+a[href*="instagram"]:hover,
+a[href*="whatsapp"]:hover,
+a[href*="wa.me"]:hover {
+  transform: translateY(-3px) scale(1.1);
+  color: var(--white) !important;
+}
+
+/* Package card "Most Popular" badge shine effect */
+div[style*="Most Popular"],
+span:contains("Popular") {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Navbar scroll shadow */
+nav {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+  transition: box-shadow 0.3s ease;
+}
+
+nav.scrolled {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Smooth opacity transitions */
+* {
+  -webkit-backface-visibility: hidden;
+  -moz-backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  -moz-transform: translate3d(0, 0, 0);
+}
+
+/* Loading skeleton shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--gray-100) 0%,
+    var(--gray-50) 50%,
+    var(--gray-100) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Image lazy load fade in */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* Section divider subtle animation */
+section {
+  position: relative;
+}
+
+section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--gray-200);
+  transition: width 0.6s ease, left 0.6s ease;
+}
+
+section.in-view::after {
+  width: 80%;
+  left: 10%;
+}
+
+/* Mobile menu slide-in animation */
+@media (max-width: 900px) {
+  nav [style*="mobileMenu"] {
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dashboard card hover effect */
+.dashboard-page [style*="Card"]:hover,
+.dashboard-page div[class*="card"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Progress bar smooth animation */
+div[style*="progressFill"] {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Cookie banner slide up */
+[style*="cookie"] {
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced checkbox/radio styling */
+input[type="checkbox"],
+input[type="radio"] {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  transform: scale(1.1);
+}
+
+/* Text selection styling */
+::selection {
+  background: var(--black);
+  color: var(--white);
+}
+
+::-moz-selection {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Scrollbar styling for webkit browsers */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-600);
+}
+
+/* Firefox scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-400) var(--gray-50);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
