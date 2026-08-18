@@ -32,6 +32,8 @@ export default function AdminDashboard() {
     demo_url: ''
   })
   const [isAddingProduct, setIsAddingProduct] = useState(false)
+  const [services, setServices] = useState([])
+  const [packages, setPackages] = useState([])
 
   useEffect(() => {
     checkAdminAccess()
@@ -63,6 +65,8 @@ export default function AdminDashboard() {
       await loadMessages()
       await loadSiteSettings()
       await loadProducts()
+      await loadServices()
+      await loadPackages()
     } catch (error) {
       console.error('Admin check error:', error)
       navigate('/dashboard')
@@ -217,6 +221,22 @@ export default function AdminDashboard() {
     if (data) setProjects(data)
   }
 
+  async function loadServices() {
+    const { data } = await supabase
+      .from('services')
+      .select('*')
+      .order('category')
+    if (data) setServices(data)
+  }
+
+  async function loadPackages() {
+    const { data } = await supabase
+      .from('packages')
+      .select('*')
+      .order('display_order')
+    if (data) setPackages(data)
+  }
+
   async function handleAcceptOrder(order) {
     try {
       // Update order status
@@ -352,6 +372,18 @@ export default function AdminDashboard() {
             onClick={() => setActiveTab('products')}
           >
             <ShoppingBag size={16} /> Products ({products.length})
+          </button>
+          <button
+            style={{ ...styles.tab, ...(activeTab === 'services' ? styles.tabActive : {}) }}
+            onClick={() => setActiveTab('services')}
+          >
+            <Settings size={16} /> Services ({services.length})
+          </button>
+          <button
+            style={{ ...styles.tab, ...(activeTab === 'packages' ? styles.tabActive : {}) }}
+            onClick={() => setActiveTab('packages')}
+          >
+            <Package size={16} /> Packages ({packages.length})
           </button>
         </div>
 

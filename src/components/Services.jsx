@@ -227,6 +227,17 @@ export default function Services() {
                 >
                   {svc.badge && <span style={styles.badge}>{svc.badge}</span>}
 
+                  {/* Service Image */}
+                  {svc.image_url && (
+                    <div style={styles.imageContainer}>
+                      <img 
+                        src={svc.image_url} 
+                        alt={svc.name}
+                        style={styles.serviceImage}
+                      />
+                    </div>
+                  )}
+
                   <div style={styles.cardTop}>
                     <div style={{ ...styles.iconWrap, ...(isHovered ? styles.iconWrapHovered : {}) }}>
                       <Icon size={22} strokeWidth={1.5} />
@@ -351,6 +362,18 @@ const styles = {
     letterSpacing: '0.1em',
     textTransform: 'uppercase',
     padding: '4px 10px',
+  },
+  imageContainer: {
+    width: '100%',
+    height: '200px',
+    overflow: 'hidden',
+    marginBottom: '24px',
+    background: '#f5f5f5',
+  },
+  serviceImage: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
   },
   cardTop: {
     display: 'flex',

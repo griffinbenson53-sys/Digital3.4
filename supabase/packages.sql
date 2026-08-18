@@ -80,3 +80,4 @@ CREATE TRIGGER update_packages_updated_at_trigger
   BEFORE UPDATE ON packages
   FOR EACH ROW
   EXECUTE FUNCTION update_packages_updated_at();
+
